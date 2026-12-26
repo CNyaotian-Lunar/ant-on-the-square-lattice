@@ -1,18 +1,22 @@
-# 正方格上的蚂蚁 · An ant on the square lattice
+# A New Exact Rational Series for the Square-Lattice Site Percolation Threshold: An Independent Random-Walk Approach
+
+正方格位点渗流临界概率的一种新精确有理数级数 · 独立随机游走方法
 
 Haitian Sun · Independent Researcher, China
-[Zenodo · v1 · DOI 10.5281/zenodo.25652358](https://doi.org/10.5281/zenodo.25652358)
-[论文 / Paper](https://zenodo.org/records/25652358/files/ant.pdf?download=1) · [LaTeX](https://zenodo.org/records/25652358/files/ant.tex?download=1) · [Lean](https://zenodo.org/records/25652358/files/Ant-Lean-4.24-review.zip?download=1) · [校验 / Checksums](sources.sha256)
+
+[Zenodo v2](https://zenodo.org/records/25653159) · [v1](https://doi.org/10.5281/zenodo.25652358) · [版本记录 / Changes](CHANGELOG.md)
+
+[论文 / Paper](https://zenodo.org/records/25653159/files/ant.pdf?download=1) · [LaTeX](https://zenodo.org/records/25653159/files/ant.tex?download=1) · [Lean](https://zenodo.org/records/25653159/files/Ant-Lean-4.24-review.zip?download=1) · [校验 / Checksums](sources.sha256)
 
 ## 中文
 
-一只蚂蚁在随机开放的正方格上行走。我们用它走有限步后的水平位移二阶矩构造位点渗流临界概率的有理级数。计算第 n 项只需到第 n+1 步，无须预先知道临界概率。十字母展开必须先按长度求和，再取绝对值。逐字取绝对值会发散。
+我们独立构造了正方格位点渗流临界概率的精确有理数级数。第 n 项只需单个惰性随机游走到第 n+1 步的水平位移二阶矩，计算无需预设临界概率或枚举格动物列表。对二阶差分作对数变换，再对所得多项式的相邻差积分，即得到各项。十字母字串按长度分组后级数绝对收敛，逐字串取绝对值求和则发散。两条主定理均已用 Lean 形式化。
 
 克隆本仓库或解压 Lean 包。准备 Lean 和 mathlib v4.24.0、Python 3.10 或以上版本。在已构建依赖的 mathlib 根目录执行下方命令，将路径换成本仓库或解压目录中脚本的绝对路径。验证脚本在临时目录重建 194 个模块。负例应被拒绝，最后应显示 VERIFIED 并返回 0。
 
 ## English
 
-We recover the square-lattice site threshold from finite-time horizontal mean-square displacements of a lazy random walk. Term n uses moments through time n+1. The rational series converges absolutely after grouping signed words by length. Summing absolute weights of individual words diverges.
+We give an independent random-walk construction of an exact rational series for the square-lattice site percolation threshold. Term n uses only horizontal mean-square displacements through step n+1, averaged over a lazy walk and its environment. Neither bounds on the threshold nor lists of lattice animals enter the computation. A logarithmic transform of second differences yields polynomials whose successive differences integrate to the series terms. The ten-letter expansion converges absolutely by word length, while the sum of individual absolute weights diverges. Both main theorems are formalized in Lean.
 
 Clone this repository or unpack the Lean archive. Use Lean and mathlib v4.24.0 and Python 3.10 or later. From the mathlib root with dependencies built, substitute the absolute path to the extracted script.
 
