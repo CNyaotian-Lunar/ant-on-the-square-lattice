@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{.2in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-.55in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.} }{\hfill$\square$\par}
+\newcommand*{\PaperTitle}{New poles and joint differential independence}
+\newcommand*{\Subtitle}{Percolation walks, lattice polygons and the Ising model}
+\newcommand*{\ShortTitle}{New poles and joint differential independence}
+\newcommand*{\AuthorName}{Haitian Sun}
+\newcommand*{\ShortAuthor}{H. Sun}
+\newcommand*{\Affiliation}{Independent Researcher, China}
+\newcommand*{\Contact}{CNyaotian@163.com}
+\newcommand*{\Version}{YRI-000004 / v1}
+
+\newcommand*{\Keywords}{New poles and joint differential independence}
+% Plain PDF strings. Override when the displayed title contains TeX.
+\newcommand*{\PDFTitle}{New poles and joint differential independence}
+\newcommand*{\PDFAuthor}{\AuthorName}
+\pagestyle{myheadings}\markright{\small \ShortAuthor\quad / \quad \ShortTitle\hfill \Version\quad}
+\emergencystretch=2em
+\begin{document}
+\special{pdf:docinfo << /Title (\PDFTitle) /Author (\PDFAuthor) /Keywords (\Keywords) >>}
+\begin{center}
+{\LARGE \PaperTitle}\\[6pt]
+\ifx\Subtitle\empty\else{\large \Subtitle}\\[12pt]\fi
+\AuthorName\\
+{\small\itshape \Affiliation}\ifx\Contact\empty\else\\
+{\small\texttt{\Contact}}\fi\\[5pt]
+{\small \Version}
+\end{center}
+
+\begin{abstract}
+We study rational sections of a bivariate series after pairwise distinct nonzero formal substitutions of positive order in the section variable. Unbounded counts of newly appearing finite poles imply joint algebraic independence of all mixed derivatives for positive leading coefficients. For complex leading coefficients a rank test characterizes what can be guaranteed from the set of residue classes with unbounded counts and the substitution orders and leading coefficients alone. For $q$ substitutions, a new pole following a transcendental meromorphic germ on infinitely many blocks of $q$ consecutive indices also suffices. For sections of the form $w_i(n)/(x-\psi(1/n))$ with the explicit germ below and finite-alphabet weights, independence is equivalent to linear independence of the weights modulo finite support. Applications include a percolation walk, self-avoiding polygons and the reduced three-dimensional Ising pressure.
+\end{abstract}
+\section{Substitutions with common initial terms}
+Write $F=\sum_{n\ge0}H_n(x)y^n$ with $H_n\in\mathbb C(x)$.
+Let $E_n$ consist of finite poles of $H_n$ at which every $H_j$ for $j<n$ is regular.
+\begin{theorem}
+Suppose $|E_{hk+s}|\to\infty$ as $k\to\infty$ for integers $h>0,s$.
+Let $g_i\in y\mathbb C[[y]]$ be distinct and nonzero.
+Within each group of equal order of vanishing, distinct leading coefficients must have distinct $h$th powers.
+Then all mixed derivatives, including order zero, of the family $F(x,g_i(y))$ are algebraically independent over $\mathbb C((y))(x)$.
+\end{theorem}
+For instance $y,y+y^{100},2y^3$ qualify for every $h$.
+Li et al.\ \cite[Section 2.4]{I} use the growth in the number of new poles for the three-dimensional Ising pressure. Helminen \cite[Proposition 2.2]{H} gives a criterion for one series with rational sections. His finite-family criterion \cite[Lemma 4 and Theorem 5]{HI} proves joint independence over $\mathbb C(x,y)$ when each member has unboundedly many new poles along a subsequence, with every other member regular there at the same order and all members regular at earlier orders.
+For $F(x,y)$ and $F(x,y+y^{100})$ every pole first appears simultaneously in both series. Indeed, the second section at order $n$ is $H_n$ plus a linear combination of earlier sections. Thus neither member has the exclusive poles required by that criterion. We collect all contributions from each original section before taking its lowest coefficient. This lets us handle shared poles and coefficients in $\mathbb C((y))(x)$.
+
+
+\begin{lemma}
+Over a characteristic-zero field, a sum $\sum_i v_i^n Q_i(n)$ with distinct nonzero bases and polynomial coefficients cannot vanish eventually unless every polynomial vanishes.
+\end{lemma}
+\begin{proof}
+Write $T$ for forward shift. On the term with base $v$, $T-v$ decreases polynomial degree, killing constants. For $w\ne v$, $T-w$ preserves degree and multiplies the leading coefficient by $v-w$. Kill all terms except one with successive powers of these commuting operators. A surviving nonzero polynomial cannot vanish at every sufficiently large integer.
+\end{proof}
+
+\paragraph{Proof of the theorem.}
+Work with finitely many indices and derivative orders. Replace the derivatives by
+\[
+ X_{iab}=\sum_{n\ge0}n^a H_n^{(b)}(x)g_i^n,\qquad 0^0=1.
+\]
+Indeed $\partial_y X_{iab}=(g_i'/g_i)X_{i,a+1,b}$, so the change on each finite initial segment is invertible triangular. For each fixed $i,b$ take all orders $0\le a\le A$ up to the largest requested order. The diagonal entries $(g_i'/g_i)^a$ are nonzero in $\mathbb C((y))$.
+Choose a nonzero relation $P(X)=0$ of least total degree and clear denominators into $\mathbb C[[y]][x]$. Each used variable has nonzero evaluated partial $A_{iab}=(\partial_{iab}P)(X)$ by minimality.
+Let $d$ be the least order among used substitutions, $I$ its group and $u_i=g_i/y^d$ there. Form
+\[
+ M_b(n)=\sum_{i\in I,a} A_{iab}n^a u_i^n .
+\]
+Unused partials are zero. The lemma over $\mathbb C(x)((y))$ shows some sequence is nonzero. Let $r$ be the minimum $y$-order over all $b$ and $n\ge1$. By binomial expansion through order $r$,
+\[
+ C_b(n)=[y^r]M_b(n)=\sum_\lambda\lambda^n Q_{\lambda b}(n,x)
+\]
+with $Q_{\lambda b}\in\mathbb C(x)[n]$, grouping equal constant terms $\lambda=u_i(0)$. Thus denominators in $x$ can be cleared uniformly with bounded numerator degrees. Take the largest $B$ for which $C_B$ is not identically zero. By the lemma applied to bases $\lambda^h$, $C_B(hk+s)$ is not eventually zero.
+
+Truncate each $X$ before original index $n$, obtaining $Y$. Modulo $y^{2dn}$,
+\[
+ 0=P(Y)+\sum_{iab}A_{iab}(X-Y)_{iab}.
+\]
+For $n>r$ take degree $dn+r$. Higher-order groups start above this degree. In group $I$ the combined contribution of index $l>n$ starts at least at $dl+r$. Consequently $\sum_b C_b(n)H_n^{(b)}$ is regular at $E_n$, since the coefficient from $P(Y)$ is regular there.
+Outside the fixed denominator zeros, the highest derivative has strictly greatest pole order before multiplication. Its coefficient $C_B(n)$ must vanish at each such new pole. Bounded numerator degree now forces $C_B(hk+s)=0$ eventually, a contradiction. $\square$
+
+\section{Sparse subsequences and one-variable series}
+\begin{theorem}
+For pairwise distinct nonzero $g_i\in y\mathbb C[[y]]$ with positive real leading coefficients, $\sup_n|E_n|=\infty$ suffices for the conclusion of Theorem 1.
+\end{theorem}
+\begin{proof}
+Clear denominators in $C_B(n)$ and choose a coefficient of $x$ that is not identically zero as a sequence. It has the form $\sum_\lambda\lambda^n q_\lambda(n)$ with complex polynomials. Divide by $\lambda_*^n n^j$ for the largest positive base with nonzero polynomial and its degree $j$. The limit is its nonzero leading coefficient. Thus $C_B(n)$ is eventually nonzero, contradicting the degree bound along any subsequence with $|E_n|\to\infty$.
+\end{proof}
+
+\paragraph{A larger coefficient field.}
+Let $\mathcal L\subset\mathbb C(x)((y))$ consist of Laurent series whose rational coefficients have only finitely many finite poles in total. This is a differential field for both partial derivatives. Inversion adds at most the zeros of the first nonzero coefficient, by the recursion for reciprocal series. It contains $\mathbb C((y))(x)$ and allows unbounded pole orders and unbounded degrees in $x$.
+
+Theorems 1 and 2 hold over $\mathcal L$. Indeed choose the least relation over this field and multiply by a power of $y$ to remove negative exponents. The coefficients of $P(Y)$ are still regular at new poles outside a fixed finite set, which meets only finitely many disjoint $E_n$. The bounded-degree argument concerns only the finitely many rational coefficients through order $r$ in the evaluated partials. More generally one may delete any fixed set of points from every $E_n$ and permit poles there in addition to finitely many others, provided the reduced sets satisfy the same hypothesis.
+
+Independence persists over the compositum of $\mathcal L$ and $\mathbb C((x))$ inside $\mathbb C((x))((y))$. Clear denominators so each coefficient is a finite sum of products $a(x)b(x,y)$ with $b\in\mathcal L$. Choose a basis for the span of the $a(x)$ over $\mathbb C(x)$. Expressing each coefficient in this basis gives a linear combination of polynomials over $\mathcal L$, at least one nonzero. All evaluated monomials lie in $\mathbb C(x)((y))$. Comparing each coefficient of $y$ and using basis independence forces every polynomial in this decomposition to vanish on the family, a contradiction.
+
+Let $U_i=F(x,g_i(y))$ under either theorem, now assuming $F\in K[[x,y]]$ and $g_i\in K[[y]]$ for a subfield $K\subset\mathbb C$. All independence statements for infinite families mean independence on every finite subfamily.
+\begin{theorem}
+For $\gamma(x)=x^\alpha$ with $\alpha>0$ irrational, all values
+\[
+ (\partial_x^b\partial_y^a U_i)(x,\gamma(x)),\qquad i,\ a,b\ge0,
+\]
+are jointly algebraically independent over $\mathbb C(x,x^\alpha)$ in the field of generalized power series. For $\gamma(x)=tx$ with $t$ transcendental over $K$, they are jointly algebraically independent over $\mathbb C(x)$ in $\mathbb C((x))$. In each case the family of all $(\partial_x^b U_i)(x,\gamma(x))$ is differentially algebraically independent for ordinary differentiation over the indicated field.
+\end{theorem}
+\begin{proof}
+The substitution $y=x^\alpha$ is injective on $\mathbb C[[x,y]]$ since the exponents $m+\alpha n$ are distinct for distinct pairs and locally finite in bounded intervals. After clearing denominators every relation over $\mathbb C(x,x^\alpha)$ would therefore lift to one over $\mathbb C(x,y)$.
+
+For the second assertion introduce an indeterminate $z$. Substitution $y=zx$ is injective on the same ring by comparing coefficients of $z$. Thus the substituted mixed derivatives are independent over $\mathbb C(x,z)$, since the inverse on rational coefficients sends $z$ to $y/x$.
+Take finitely many distinct monomials in these mixed derivatives multiplied by nonnegative powers of $x$, distinguishing the power as part of each monomial. They are linearly independent over $\mathbb C(z)$, so their coefficient columns have a nonzero finite maximal minor. Indeed the kernels of successive finite row truncations are nested finite-dimensional spaces with zero intersection. This minor belongs to $K[z]$, hence survives evaluation at $t$. The resulting independence over $\mathbb C$ rules out every polynomial relation after clearing rational denominators. This extends the specialization argument of \cite[Corollary 2.3]{H} to families.
+
+Finally, by the chain rule the $j$th ordinary derivative of $(\partial_x^b U_i)(x,\gamma(x))$ has unique term of highest $y$-derivative order
+$(\gamma')^j(\partial_x^b\partial_y^j U_i)(x,\gamma(x))$.
+The remaining terms have lower $y$-derivative order, and all coefficients lie in the indicated field. This triangular change is invertible since $\gamma'\ne0$. For any finite list take $M$ bounding $b+j$ and include every pair with $b+j\le M$ for each index used. No term leaves this triangle since a differentiation increases total partial order by at most one.
+\end{proof}
+\section{Which residue classes suffice?}
+Return to rational sections, with no regularity assumption at $x=0$. For a finite family of distinct nonzero substitutions, at each fixed order of vanishing partition the distinct leading coefficients into classes $\Lambda$ by root-of-unity quotients. Let $m$ be a common multiple of the orders of these quotients, taking $m=1$ if there are none. Put
+\[
+ S=\{0\le s<m:\ \sup_{k\ge0}|E_{mk+s}|=\infty\}.
+\]
+\begin{theorem}
+Fix a finite list of orders and leading coefficients, allowing repetitions, and a subset $S$ of the residues modulo $m$. The following are equivalent.
+\begin{enumerate}
+\item For every class $\Lambda$ the matrix $(\lambda^s)_{s\in S,\lambda\in\Lambda}$ has full column rank over $\mathbb C$.
+\item For every rational-section series realizing exactly this $S$ and every pairwise distinct family of substitutions realizing the list, the conclusion of Theorem 1 holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use $C_B(n)$ from the proof of Theorem 1 before restricting to a progression. On a residue $s\in S$ this is
+\[
+ C_B(mk+s)=\sum_\Lambda (\lambda_\Lambda^m)^k
+ \sum_{\lambda\in\Lambda}\lambda^s Q_{\lambda B}(mk+s,x),
+\]
+where $\lambda_\Lambda$ is a representative and only classes of the least used order occur. Put $R_{\Lambda,s}(T)=\sum_{\lambda\in\Lambda}\lambda^s Q_{\lambda B}(T,x)$, with unused polynomials set to zero. For each $s\in S$ the uniform degree bound forces infinitely many zeros in $k$: the counts exceed any fixed bound at arbitrarily large indices in this residue. Write $\beta_\Lambda=\lambda_\Lambda^m$ and choose $D$ larger than all polynomial degrees in $T$. The shift operator $L$ in $k$ satisfies
+\[
+ \prod_\Lambda(L-\beta_\Lambda)^D\, C_B(mk+s)=0.
+\]
+This is a constant-coefficient recurrence over the characteristic-zero field $\mathbb C(x)$. By Skolem--Mahler--Lech \cite[Theorem 1.1]{Bell} the zeros include $k=k_0+\ell j$ for all $j\ge0$ with $\ell>0$. The progression may depend on $s$. Distinct classes give distinct $\beta_\Lambda^\ell$, since equality would make the representatives' quotient a root of unity. The shift lemma now gives
+\[
+ \beta_\Lambda^{k_0}R_{\Lambda,s}(m k_0+s+m\ell j)=0
+\]
+identically in $j$ for every class. The affine change has nonzero slope, so
+$\sum_{\lambda\in\Lambda}\lambda^s Q_{\lambda B}(T,x)=0$
+for every $s\in S$. A nonzero maximal column minor remains nonzero over $\mathbb C(x)(T)$. Hence all the $Q_{\lambda B}$ vanish, contradicting the choice of $B$.
+
+When each order has just one class, no zero-set theorem is needed. At the least used order the equation on each $s\in S$ has only one exponential factor $\beta_\Lambda^k$. Dividing it out gives infinitely many zeros of the polynomial $R_{\Lambda,s}(mk+s)$ in $k$. The same rank argument applies.
+
+Conversely take a nonzero kernel vector $(v_\lambda)$ for a deficient class of order $d$. Choose one substitution $g_\lambda=\lambda y^d$ per leading coefficient in that class. Make any remaining prescribed substitutions distinct by adding higher terms. Take $H_n=0$ off the specified residues and on them set
+\[
+ H_n(x)=\sum_{j=1}^{n+1}\frac{1}{x-2^n(2j+1)}.
+\]
+The pole sets are disjoint by their powers of two. For every supported $n=mk+s$ we have $\sum_\lambda v_\lambda\lambda^n=0$, giving $\sum_\lambda v_\lambda F(x,g_\lambda)=0$.
+\end{proof}
+Replacing $m$ by a multiple preserves the test. The new residues project onto the old ones since a finite union of bounded sets of counts is bounded. Each new row within a class is proportional to its projected row since all $\lambda^m$ in the class coincide. The conclusion holds over the compositum of $\mathcal L$ and $\mathbb C((x))$. If poles in a fixed set $A$ are also admitted in the coefficient field, apply the rank test with
+\[
+ S_A=\{0\le s<m:\sup_{k\ge0}|E_{mk+s}\setminus A|=\infty\}.
+\]
+Indeed the proof uses only poles outside $A$ and finitely many further exceptions. For finite $A$ we have $S_A=S$. The specialization conclusions of Theorem 3 hold under the original rank condition with the regularity and field hypotheses of that theorem.\par For instance, even and odd indices may each supply arbitrarily many new poles along sparse subsequences. Together they allow both $y$ and $-y$, although either parity alone admits a counterexample. The converse concerns guarantees from the stated data, not dependence for a particular series.
+\section{A single moving pole}
+\begin{theorem}
+For a positive integer $q$, suppose $E_n$ contains $\psi(1/n)$ on a set $J$ containing infinitely many blocks of $q$ consecutive positive integers, where $\psi$ is a meromorphic germ at zero transcendental over $\mathbb C(t)$. Then all mixed derivatives of $F(x,g_i(y))$ for any $q$ distinct nonzero $g_i\in y\mathbb C[[y]]$ are jointly algebraically independent over the compositum above. No condition on leading coefficients is needed.
+\end{theorem}
+\begin{proof}
+Repeat the proof of Theorem 1 through the highest pole comparison. The moving points eventually avoid all fixed denominator zeros since the germ is nonconstant. Clearing denominators gives
+\[
+ \sum_\lambda\lambda^n P_\lambda(n,\psi(1/n))=0
+\]
+for all large $n\in J$, with distinct nonzero bases and polynomials not all zero. Discard zero polynomials. Each $P_\lambda(1/t,\psi(t))$ is a nonzero meromorphic germ by transcendence. Let $R$ be the largest base modulus and $k$ the least Laurent order at this modulus. Divide by $R^n n^{-k}$. Smaller moduli give exponentially small terms up to a polynomial factor. Thus
+$\sum_{|\lambda|=R}c_\lambda(\lambda/R)^n=o(1)$
+with at least one nonzero coefficient. Let $d\le q$ count the surviving phases $z_\lambda=\lambda/R$. Along the block starts $n\to\infty$, the first $d$ estimates say
+\[
+ (z_\lambda^j)_{0\le j<d,\lambda}\,(c_\lambda z_\lambda^n)_\lambda=o(1).
+\]
+The fixed Vandermonde matrix is invertible, whereas each component of the input has constant positive modulus. This contradiction proves independence. Enlarge the coefficient field as before.
+\end{proof}
+
+For a single substitution the polynomial obstruction in the proof of \cite[Proposition 2.2]{H} already gives the germ argument. Multiple substitutions introduce the phases above. The block length is sharp as a uniform guarantee. For $q\ge2$ keep only indices not divisible by $q$ in the example below. The sum of the $q$ substitutions $y\mapsto\omega^j y$ over all powers of a primitive $q$th root of unity is zero, despite infinitely many blocks of length $q-1$.
+
+For an example over $\mathbb Q(x)$ with exactly one new pole per sufficiently late section, take
+\[
+ \psi(t)=\sum_{k\ge0}\frac1{k!}\prod_{j=1}^k(t-1/j),
+ \qquad F=\sum_{n\ge1}\frac{y^n}{x-\psi(1/n)}.
+\]
+The series converges normally on compact sets by comparison with $\exp(|t|+1)$. On the positive real axis above one it dominates $\exp(t-1)$, ruling out algebraicity by the polynomial root bound. Each value $\psi(1/n)$ is rational since all terms with $k\ge n$ vanish. Its first nonconstant Taylor term implies strict monotonicity on a sufficiently short positive interval, so only finitely many later values can repeat earlier ones. The poles stay uniformly away from zero. Indeed, at $t=1/n$ the alternating terms decrease in magnitude up to termination, and the first two sum to $1/n$. The limit of $\psi(1/n)$ is $\psi(0)=\sum_{k\ge0}(-1)^k/(k!)^2>0$, by pairing consecutive terms. Thus $F$ and every bounded reweighting converge normally for $|x|$ sufficiently small and $|y|<1$. Substitution by a general formal series carries no assertion of analytic convergence. In contrast, replacing $\psi(t)$ by $t$ gives $(xy\partial_y-1)F=y/(1-y)^2$.
+
+\paragraph{Finite alphabets.}
+With the same $\psi$, let $w_i$ be sequences taking finitely many complex values and write
+\[
+ V_i=\sum_{n\ge1}\frac{w_i(n)y^n}{x-\psi(1/n)} .
+\]
+\begin{theorem}
+All mixed derivatives of the $V_i$ are jointly algebraically independent over the compositum above if and only if the $w_i$ are linearly independent over $\mathbb C$ modulo finitely supported sequences.
+\end{theorem}
+\begin{proof}
+A nontrivial combination supported on finitely many indices gives a rational function, proving necessity. For sufficiency restrict to finitely many $i$, and as before work over $\mathcal L$ with Euler derivatives in $y$. Take a least relation with integral $y$-orders made nonnegative. Write $A_{iab}$ for its evaluated partials, $r$ for the least of their orders, and $B$ for the largest $b$ with some $[y^r]A_{iab}\ne0$. In the truncation identity at order $n+r$ no index above $n$ contributes. The pole at $\psi(1/n)$ is absent from all earlier sections for large $n$. Comparing its term of order $B+1$ gives
+\[
+ \left.\sum_{i,a} w_i(n)n^a [y^r]A_{iaB}\right|_{x=\psi(1/n)}=0 .
+\]
+This also holds trivially when the entire weight vector is zero. For each vector $v$ recurring infinitely often, clearing denominators and replacing $n$ by $1/t$ gives a meromorphic germ vanishing along a sequence tending to zero. By transcendence this forces $\sum_i v_i[y^r]A_{iaB}=0$ for each $a$. The recurring vectors span the full coordinate space, since any annihilator would yield an eventually zero combination by finiteness of the alphabet. This contradicts the choice of $B$.
+\end{proof}
+
+\paragraph{A continuum of subseries.}
+Markus \cite[Theorem 2.3]{Markus} constructed a continuum of differentially independent entire functions in one variable. Here we retain rational sections of one series, together with simultaneous substitutions and mixed derivatives.
+
+Encode nonempty finite binary strings injectively by positive integers $k$. For each infinite binary sequence $\xi$, take the union $J_\xi$ of the intervals $[2^k,2^k+k-1]$ over its prefix codes. Put
+\[
+ F_\xi(x,y)=\sum_{n\in J_\xi}\frac{y^n}{x-\psi(1/n)}.
+\]
+Then the family $F_\xi(x,g(y))$, indexed by all pairs of a sequence and a nonzero $g\in y\mathbb C[[y]]$, has jointly algebraically independent mixed derivatives over the above compositum.
+
+Indeed, consider finitely many pairs. Distinct sequences share only finitely many prefixes, and the coding intervals are disjoint. Fix one sequence and allow as extra coefficient poles all points attached to the other sequences in this finite list. Their substituted series and all their derivatives belong to the enlarged field since each coefficient uses only finitely many original indices. Eventual injectivity leaves arbitrarily long blocks of fresh poles for the chosen sequence outside the allowed set. The proof of Theorem 5 over the enlarged field therefore applies to its entire finite group of substitutions. Induct on the number of sequences, using independence of the other groups to ensure that a nonzero relation stays nonzero when those groups are evaluated.
+
+\paragraph{The ant on the square lattice.}
+Use the walk moments of \cite[Section 2]{Sun}. For independent open sites of density $p$, orient bonds rightwards and upwards. On a finite open cluster $A$ let $D_A$ be the edge difference matrix (head minus tail), $h_A=D_A(x_1)$ the horizontal displacement field, and $T_A=I-D_AD_A^*/8$. Write $b(A)$ for the number of external neighbouring sites. The normalized horizontal edge resolvent has expansion
+\[
+ K(z,p)=\sum_{[A]:\, |A|\ge2}p^{|A|-2}(1-p)^{b(A)}
+ \langle h_A,(I-zT_A)^{-1}h_A\rangle ,
+\]
+over translation classes. Indeed each fixed translate occurs with probability $p^{|A|}(1-p)^{b(A)}$. Summing over translates with the root in the cluster counts each outgoing edge once. On the cluster the translated gradient is $D_A$, giving the displayed operator at every power of $z$ after normalization by $p^2$. For small positive $p$ all clusters are finite almost surely by the simple path bound. There are at most $4^{2m-2}$ classes of size $m$ by traversal of a spanning tree, $b(A)\le4m$, $\|h_A\|^2\le m$, and $0\le T_A\le I$ by the degree bound. Hence the expansion converges absolutely for small complex $p$ and $|z|<1$.
+
+The rational section $[p^n]K$ has its nearest pole at
+\[
+ z_n=\frac4{3+\cos(\pi/(n+2))}.
+\]
+Indeed only $m\le n+2$ contribute. On an $m$-vertex connected graph the first nonzero Laplacian eigenvalue is at least $2-2\cos(\pi/m)$. Sort a mean-zero vector: every edge pays at least the sum of squared successive gaps it spans, and connectivity covers each gap. This bounds its energy below by that of the sorted vector on a path. The path eigenvectors have entries $\cos((j-1/2)l\pi/m)$, $1\le j\le m$, $0\le l<m$, with eigenvalues $2-2\cos(l\pi/m)$ by substitution. On $\operatorname{im}D_A$, each positive eigenvalue $\mu$ of $D_A^*D_A$ gives the eigenvalue $1-\mu/8$ of $T_A$. Thus every finite pole from a graph of size $m$ is real and at least $4/(3+\cos(\pi/m))$, a strictly decreasing function of $m$. The value $\mu=8$ creates no finite pole. The field $h_A$ is orthogonal to $\ker D_A^*$, so only positive Laplacian modes contribute. At size $n+2$ the horizontal path realizes the bound: its coordinate vector has nonzero inner product with the strictly decreasing first cosine mode by pairing reflected vertices. Applying $D_A$ multiplies that inner product by the positive eigenvalue when both vectors are differentiated. All size-$n+2$ contributions have nonnegative spectral weights at this coefficient, and smaller clusters are regular there. Thus the pole is simple and new.
+
+Here $\psi(t)=4/(3+\cos(\pi t/(1+2t)))$ is transcendental: otherwise rational inversion of the argument makes $\cos(\pi t)$ algebraic. A nonzero algebraic germ continued to an entire function cannot have infinitely many zeros, by the constant term of its minimal polynomial. Theorem 5 therefore applies to $K(z,g_i(p))$, even for $g_i=p,-p,p+p^{100}$ taken together. This is a statement about the density variable before integration.
+
+There is a second proof in this example. The sections lie in $\mathbb Q(z)$, so every conjugate of $z_n$ is also a new pole. Its degree is $\varphi(2n+4)/2$ by the cyclotomic degree formula: the cosine generates the maximal real subfield since a primitive root and its inverse solve the same quadratic over that field. Thus Theorem 1 applies with $h=1$.
+
+As a finite check, \texttt{poles.py} enumerates $2,6,19,63$ translation classes of sizes two through five. It finds the following successive new denominator factors for $n=0,1,2,3$:
+\[
+3z-4,\quad 7z-8,\quad 17z^2-48z+32,\quad 41z^2-104z+64.
+\]
+Each occurs simply. The constant and linear coefficients in $z$ are $1$ and $(3+p)/4$ through density degree three.
+
+\section{Square-lattice self-avoiding polygons}
+Let $P(x,y)$ count simple lattice polygons up to translation with weight $x^m y^n$ for $2m$ horizontal and $2n$ vertical edges. Write $H_n=[y^n]P$. By \cite[Corollary 13]{R}, no primitive $k$th root can be a pole before $n=3k-2$, since the cyclotomic indices in the denominator are at most $\lceil n/3\rceil$ for $n\ge1$. By \cite[Theorem 16]{R} all of them are poles there for $k\ge3$. Thus $|E_{3k-2}|\ge\varphi(k)\to\infty$.
+For distinct pairs $(c,d)$ with $c>0$ and integer $d\ge1$, all mixed derivatives of $P(x,cy^d)$ are jointly independent over $\mathbb C((y))(x)$. Theorem 3 gives joint differential algebraic independence over $\mathbb C(x)$ of
+\[
+ \{P(x,cx^{d\alpha})\}_{c>0,d\ge1}
+ \quad\hbox{and, separately,}\quad
+ \{P(x,ct^d x^d)\}_{c\in\overline{\mathbb Q}\cap\mathbb R_{>0},d\ge1}
+\]
+for fixed positive irrational $\alpha$ and fixed transcendental $t$, respectively. In the second family the coefficients of the rays need not be algebraically independent. For example $P(x,tx)$ and $P(x,2t^2x^2)$ qualify together.
+These conclusions concern several functions at once. For a single polygon series see \cite{H}.
+
+\section{Resonance and the diagonal}
+Multiplication of $P$ by $x-y$ preserves its new primitive poles at those indices, because $H_{3k-3}$ is regular there and the roots are nonzero. Yet the resulting diagonal specialization vanishes. For comparison, $P(x,ty)$ for a fixed transcendental $t$ has exactly the same new pole sets as $P(x,y)$, and its diagonal $P(x,tx)$ is differentially transcendental by Theorem 3. Thus the primitive-pole condition alone does not determine the differential nature of the diagonal.
+With $\Phi_k$ the cyclotomic polynomial, $\sum_{k\ge3}y^{3k-2}/\Phi_k(x)$ satisfies the pole hypothesis but replacing $y$ by a primitive cube root of unity times $y$ multiplies the series by that root.
+\section{Specializing the pole variable}
+Suppose the sections belong to $K(x)$ and $g_i\in yK[[y]]$ for a subfield $K$ of $\mathbb C$. Under Theorem 1, 2, 4 or 5, for $t$ transcendental over $K$ the series
+\[
+(\partial_x^b F)(t,g_i(y)),\qquad b\ge0,
+\]
+are jointly differentially algebraically independent over $\mathbb C(y)$ with derivation $d/dy$. This includes the polygon example with algebraic substitution coefficients and $t=e^{-1}$.
+
+Indeed, after clearing denominators a proposed relation uses finitely many distinct products of powers of $y$ with monomials in the mixed derivatives. Before specialization their coefficient columns in $y$ are independent over $\mathbb C(x)$ by the corresponding independence theorem. A finite set of rows has full rank, since the kernels of successive row truncations form a descending chain in a finite-dimensional space with zero intersection. A nonzero maximal minor belongs to $K(x)$ and stays defined and nonzero at $t$, excluding even relations with arbitrary complex coefficients.
+
+\paragraph{Three-dimensional Ising pressure.}
+For the zero-field simple cubic model take $q=\tanh^2 K_1$ and $u=\tanh^2 K_2=\tanh^2 K_3$. In the notation of \cite[(2.3)--(2.5)]{I}, the full dimensionless pressure is
+\[
+ \log 2-\tfrac12\log(1-q)-\log(1-u)+F(q,u),
+ \qquad F(q,u)=f(q,u,u).
+\]
+We use the reduced part $F(q,u)=\sum_n T_n(q)u^n$. By \cite[Proposition A.1]{I}, $T_n\in\mathbb Q(q)$ and every primitive $r$th root first occurs as a simple pole at $n=2r-1$ for $r\ge2$. Thus $|E_{2r-1}|\ge\varphi(r)\to\infty$. Theorem 1 applies with $h=2$ and $s=-1$. For example, take the three substitutions \[y,\qquad y+y^{100},\qquad 2y^3.\] All mixed derivatives of the resulting series are jointly independent. For these three substitutions the coefficient field before specialization can be taken to be $\mathbb C((y))(q)$. Since their coefficients and the rational sections are defined over $\mathbb Q$, at each transcendental $q_0$ the family $(\partial_q^b F)(q_0,g_i(y))$, for all three $i$ and all $b\ge0$, is differentially algebraically independent over $\mathbb C(y)$ for $d/dy$. For the single pressure see \cite[Theorem 2.1 and Corollary 2.2]{I}. Here we also exclude relations coupling different substitutions.
+
+\paragraph{Verification and disclosure.} The Lean development represents Laurent series by the fraction field of the power series ring. In \texttt{AntPole.Progressions}, \texttt{T1} proves the progression criterion with arbitrary integer offset, all mixed derivatives and coefficients in the compositum described above. It embeds the derivatives after differentiation. The theorem \texttt{robust} allows finite deletions of indices or poles. The equivalence \texttt{iff\_rank} uses Skolem--Mahler--Lech as an explicit input for sufficiency. In the same namespace, \texttt{T4Bell} reduces this input to the zero-set theorem for ordinary linear recurrences over the rational function field. When all leading coefficients of each fixed order have the same $m$th power, \texttt{T4Single} proves sufficiency without this input. The necessity proof \texttt{must} is independent of that input. The positive leading coefficient criterion \texttt{AntPole.Sparse.T2} does not use that input either. \texttt{AntPole.Relative.T1} and \texttt{T2} permit infinite exceptional pole sets after restricting the counts to the remaining poles. \texttt{AntPole.Moving.T5} verifies the single moving pole theorem, with transcendence expressed by clearing polynomial denominators. The exponential polynomial lemma is checked for every starting index by \texttt{Tail.contract}. Given the section pole bounds and primitive poles at indices $3p-2$ for primes $p\ge3$, \texttt{AntPole.Polygon.independent} verifies the deduction for all substitutions $cy^d$ with $c>0$ real and $d$ a positive integer. This includes counting the new poles and separating the parameters. The combinatorial pole results, the specialization argument and the other model applications remain on paper.
+
+\paragraph{Research process.} The author set the research direction, selected the results for presentation and established the review criteria. OpenAI Codex agents developed mathematical arguments, explored alternative approaches and counterexamples, conducted literature searches, performed computational checks, drafted the manuscript and wrote Lean formalizations of selected results. Separate Codex agents reviewed mathematical arguments and compared selected statements with the formal development. The scope and limitations of the formal verification are described above. Neither the agent reviews nor the Lean kernel checks constitute external peer review.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Sun} H. Sun, A New Exact Rational Series for the Square-Lattice Site Percolation Threshold: An Independent Random-Walk Approach, Zenodo, version 2 (2026). DOI 10.5281/zenodo.25653159.
+\bibitem{Bell} J. P. Bell, A generalised Skolem--Mahler--Lech theorem for affine varieties, \emph{J. London Math. Soc.} (2) 73 (2006), 367--379. DOI 10.1112/S002461070602268X. Correction, ibid.\ 78 (2008), 267--272. DOI 10.1112/jlms/jdn012. Theorem numbering follows arXiv:math/0501309v2.
+\bibitem{Markus} L. Markus, \emph{Differential Independence of Meromorphic Functions}, Research Report, School of Mathematics, University of Minnesota, Minneapolis, January 2003. Handle 11299/164274.
+\bibitem{I} J. Li, Y. Li, Y. Qi and H.-Y. Sun, Differential Transcendence and Non-Holonomicity of the Three-Dimensional Ising Model, arXiv:2612.02396v1 (2026).
+\bibitem{H} J. Helminen, Differential Transcendence of Lattice Polygon Models, Off-Criticality Parafermionic Obstructions, and Linear-versus-Nonlinear Exponent Boundaries, Hexagon 2612.06834v1 (2026).
+\bibitem{R} A. Rechnitzer, Haruspicy 2: The anisotropic generating function of self-avoiding polygons is not D-finite, \emph{J. Combin. Theory Ser. A} 113 (2006), 520--546. DOI 10.1016/j.jcta.2005.04.010. Numbering follows arXiv:math/0406450v2.\bibitem{HI} J. Helminen, Differential transcendence of the anisotropic square-lattice Ising susceptibility, Hexagon 2612.06285v1 (2026).
+\end{thebibliography}
+\end{document}
+
+
+
+
+
+
+

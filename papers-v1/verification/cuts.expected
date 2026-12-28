@@ -1,0 +1,3 @@
+4 neighbours, size <= 7 animals 286 irreducible 143
+8 neighbours, size <= 6 animals 1977 irreducible 1153
+Allowing tilted cuts fails at (2, 2, 6) expected 2 got 0

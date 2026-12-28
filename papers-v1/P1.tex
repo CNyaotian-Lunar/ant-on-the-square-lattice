@@ -1,0 +1,784 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{.2in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-.55in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.} }{\hfill$\square$\par}
+\newcommand*{\PaperTitle}{Finite least squares for site percolation}
+\newcommand*{\Subtitle}{A growth formula on the square lattice}
+\newcommand*{\ShortTitle}{Finite least squares for site percolation}
+\newcommand*{\AuthorName}{Haitian Sun}
+\newcommand*{\ShortAuthor}{H. Sun}
+\newcommand*{\Affiliation}{Independent Researcher, China}
+\newcommand*{\Contact}{CNyaotian@163.com}
+\newcommand*{\Version}{YRI-000003 / v1}
+
+\newcommand*{\Keywords}{Finite least squares for site percolation}
+% Plain PDF strings. Override when the displayed title contains TeX.
+\newcommand*{\PDFTitle}{Finite least squares for site percolation}
+\newcommand*{\PDFAuthor}{\AuthorName}
+\pagestyle{myheadings}\markright{\small \ShortAuthor\quad / \quad \ShortTitle\hfill \Version\quad}
+\emergencystretch=2em
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\special{pdf:docinfo << /Title (\PDFTitle) /Author (\PDFAuthor) /Keywords (\Keywords) >>}
+\begin{center}
+{\LARGE \PaperTitle}\\[6pt]
+\ifx\Subtitle\empty\else{\large \Subtitle}\\[12pt]\fi
+\AuthorName\\
+{\small\itshape \Affiliation}\ifx\Contact\empty\else\\
+{\small\texttt{\Contact}}\fi\\[5pt]
+{\small \Version}
+\end{center}
+
+\begin{abstract}
+We recover the site threshold from the exponential growth of positive rational minima. Each matrix uses only translations of finite sets and deletion of fixed endpoints. Recovery holds exactly when the ratio of box radius to degree diverges. The same criterion holds when all residual coefficients below the top degree must vanish exactly. This constrained problem is feasible precisely when the radius is at least the degree. For every radius at least the degree, the axial inverse correlation length determines the constrained minimum up to polynomial factors in the radius. Conversely, the constrained minima at radii $N+\lfloor N/\log N\rfloor$ determine the entire subcritical axial inverse correlation length within the analytic class specified in Section 12, even up to polynomial multiplicative uncertainty in the minima. A second construction by divergence-free flows recovers the reciprocal growth rate with the same two radius thresholds. At fixed degree $N$, after taking infima over radii, the potential and flow minima are reciprocal. The product of the radius infima of the potential minima on the square lattice and its matching lattice lies between $1$ and $5(N+1)^2$.
+\end{abstract}
+\section{The finite problem}
+Zhang and Yang \cite[Theorem 1]{ZY} express the threshold as an absolutely convergent sum over finite animals. Seung \cite[Theorem 1.1]{SY} gives certified numerical bounds. Xu \cite[Theorem 1]{Xu} compares the two parity classes through local inequalities for pivotal probabilities and obtains a rigorous interval of width less than $10^{-3}$. Our finite minima address a different question. We determine how the spatial cutoff must grow with the polynomial degree to recover the threshold from the exponential rate. Sun \cite[Section 4]{Sun} uses a cluster centroid below the threshold and disjoint open crossings above it to bound a gradient residual in a random-walk representation. We use those two constructions with a new constraint: the potential has bounded polynomial degree and finite spatial support. The resulting integer matrix gives a rational minimum for each pair of cutoffs.
+
+Gu and Zhao \cite[Theorem 1.2]{GZ} approximate conductivity derivatives of fixed order in a bond model by finite boxes. Our order is the degree in site variables and grows with the radius. Here we ask how far a local potential of degree $N$ must see for its least-squares residual to recover the threshold on an exponential scale. The answer gives an exact limit and a sharp spatial criterion. It gives no certified numerical enclosure at a prescribed finite degree.
+
+Let $c$ be the infimum of parameters giving positive probability that the origin belongs to an infinite open cluster in nearest-neighbour independent site percolation on $\mathbb Z^2$. Put $V_R=[-R,R]^2\cap\mathbb Z^2$. For positive integers $N,R$ take real coefficients and form
+\[
+ f(z)=\sum_{\substack{S\subset V_R\setminus\{0\}\\1\le|S|\le N}}t_S\prod_{v\in S}z_v,\quad
+ L_i=\left.({\bf1}_{i=1}+f((z_{v+e_i})_v)-f(z))\right|_{z_0=z_{e_i}=1}
+\]
+for coordinate vectors $e_1,e_2$. Let $q_j$ sum the squares of all degree-$j$ coefficients in both outputs, keeping translated sites outside the box.
+\begin{theorem}
+$W_{N,R}=\min_t(q_N+8^N\sum_{0\le j<N}q_j)$ is positive and rational. If $R_N/N\to\infty$, then
+\[
+ \lim_N W_{N,R_N}^{1/N}=(1-c)/c.
+\]
+In particular $R_N=N\lceil\log_2(N+1)\rceil$ works.
+\end{theorem}
+Keeping a maximal independent set of columns of the linear part preserves its range. The weighted Gram matrix on these columns is invertible and rational, so the normal equations give a rational minimizer.
+
+\paragraph{A finite lower bound.}
+Evaluate on the indicator of the horizontal segment $[0,k]$ and sum the horizontal residual over its $k$ edges. Denote this sum by $H(k)$. Telescoping gives $k$ plus the difference of endpoint potentials. For $k\ge R$ both endpoint views are fixed, so $H(R+1)-H(R)=1$.
+
+Only sets contained in the horizontal axis contribute. For such a free set $T$ relative to edge $(0,1)$ let $\ell,r$ be the largest distances to the left of zero and to the right of one, respectively, taking zero on an empty side. Its coefficient occurs $(k-\ell-r)_+$ times in $H(k)$. Thus the sum of coefficients with $\ell+r\le R$ equals one. Exactly $(j+1)\binom Rj$ such sets have size $j$. Choose the split between sides, then the $j$ positive successive gaps outwards on the two sides with total at most $R$. Weighted Cauchy--Schwarz gives
+\[
+ W_{N,R}\ge\left((N+1)\binom RN+
+ 8^{-N}\sum_{j<N}(j+1)\binom Rj\right)^{-1}.
+\]
+For $1\le t\le8$ this implies $W_{N,R}\ge t^N/((N+1)(1+t)^R)$.
+
+\paragraph{An exact check.}
+For $N=R=1$ one minimizer has $t_{\{(i,j)\}}=i(4+12{\bf1}_{j=0})/37$. Extend the coefficients by zero outside the box. The degree-one cost sums squared differences along lattice bonds not touching the origin. The constant penalty is $8(1+t_{\{(-1,0)\}}-t_{\{(1,0)\}})^2$ plus the analogous vertical term without the $1$. The degree-one Laplacian at $(1,0)$ gives $(3\cdot16-2\cdot4)/37=40/37$, cancelling the penalty derivative after division by two. At $(1,1)$ it gives $(4\cdot4-16)/37=0$. Reflection checks the other equations. By convexity this stationary point minimizes the objective, with value $8(1-32/37)=40/37$ by the normal equations.
+The script \texttt{examples.py} uses exact rational arithmetic and independently evaluates both endpoints on all Boolean inputs for $R=1$, recovering the residual coefficients by a Walsh transform. It gives $W_{2,1}=244544/11169$ and $W_{1,2}=2648/2955$. Discarding rows with sites outside the box would incorrectly give $W_{1,1}=90/133$.
+\section{Lower bound from crossings}
+For $0<p<1$ set $u_p=p/(1-p)$ and $z_v=(\omega_v-p)/(1-p)$ with Bernoulli site indicators $\omega_v$. Conditional on an open root, products avoiding the root are orthogonal with squared norms $u_p^{|S|}$. They span by the two-point basis property. On an open edge both endpoint variables equal one. Hence
+\[
+ \mathcal E_p(f)=\sum_{i=1}^2\mathbb E_p[L_i^2\mid\omega_0=\omega_{e_i}=1]
+ =\sum_{j=0}^N u_p^jq_j.
+\]
+Fix $d>c$ below one. With probability tending to one there are at least $\eta_d n$ disjoint open horizontal crossings of $[0,n]^2$ by Abe \cite[Lemma 2.4]{Abe2015}. Although the main model of \cite{Abe2015} is bond percolation, its Lemma 2.4 concerns independent occupied sites. With both side lengths equal to $n$, its failure bound is $C_d n\exp(-c_d n)$. Edge disjointness suffices here. For fixed $f$ bounded by $M$ on configurations, each simple crossing has oriented residual sum at least $n-2M$ by telescoping. Their total length is at most $2n(n+1)$. For $n>2M$, Cauchy--Schwarz bounds the sum of squared residuals on all open edges below by
+$\eta_d^2 n^2(n-2M)^2/(2n(n+1))$ on this event.
+The unconditional expected sum equals $n(n+1)d^2\mathcal E_d(f)$ by translation. Taking limits gives $\mathcal E_d(f)\ge\eta_d^2/(2d^2)$ uniformly in $f$.
+Counting at most $4\cdot3^{m-1}$ simple paths of length $m$ from the origin gives $c\ge1/3$. Thus $u_d^{j-N}\le2^N$ for $j<N$ and $W_{N,R}\ge u_d^{-N}\eta_d^2/(2d^2)$.
+
+\section{Upper bound from centroids}
+Fix $0<b<c$. On an open root use the horizontal coordinate of the root cluster centroid relative to the root for size at most $R$, and zero otherwise. A cluster of size $k\le R$ and its vertex boundary lie within distance $k$, so the box determines this potential. The subcritical size tail \cite[Theorem 3]{AV} (see also \cite[Section 7]{AB}) gives a uniform second moment. Adjacent open vertices share their cluster, hence the residual vanishes for size at most $R$ and equals the imposed field otherwise. Its energy is at most $C_b e^{-\kappa_bR}$, absorbing conditioning into the constant.
+More explicitly, let $D$ denote the number of sites in the root cluster, set to zero at a closed root. On either graph and at a fixed subcritical density $b$, Theorem 3 of \cite{AV} gives $\mathbb P_b(D\ge j)\le C e^{-\lambda j}$. Hence
+\[
+ \mathbb E_b[D^2\mid\omega_0=1]\le
+ \frac Cb\sum_{j\ge1}(2j-1)e^{-\lambda j}<\infty,\qquad
+ \mathbb P_b(D>R\mid\omega_0=\omega_{e_i}=1)
+ \le C b^{-2}e^{-\lambda(R+1)}.
+\]
+These constants are uniform in $R$, with no uniformity required as $b$ approaches the threshold.
+
+Expand at $b$, drop the irrelevant constant and truncate above degree $N$. The edge operation preserves degree or lowers it by one, leaving outputs below $N$ unchanged. At degree $N$ each direction acts on retained top coefficients by a difference of two partial permutations. Its norm is at most two. Orthogonality therefore gives
+\[
+ W_{N,R}\le C'_b u_b^{-N}+8^N\max(1,u_b^{-N})C_be^{-\kappa_bR}.
+\]
+Taking roots gives upper limit at most $1/u_b$ and lower limit at least $1/u_d$. Let both parameters approach $c$.
+
+\section{Necessary radius}
+Taking $t=8$ in the finite lower bound shows that recovery requires $\liminf_N R_N/N\ge\log(8u_c)/\log9$.
+
+\section{Why every linear radius fails}
+Use the critical box-crossing lower bound for fixed aspect ratios and the one-arm bound $\pi_c(k)\le Ck^{-\alpha}$ for some $0<\alpha<1/2$. Here $\pi_c(k)$ is the probability of an open path from a given vertex to sup distance $k$. For completeness, consider the strip $[-2n,2n]\times[n,2n]$ and its three rotations. By the upper crossing bound of \cite[Theorem 1.1]{Zeng}, each strip lacks an open crossing in the short direction with probability at least $\delta>0$. By positive association all four failures occur with probability at least $\delta^4$. This blocks every open path from the inner square of radius $n$ to the outer boundary of radius $2n$, since such a path must cross one strip in its short direction. Taking $n=3^j$ gives independent blocking events at logarithmically many scales, yielding the stated power bound. The lower crossing bound comes from the same theorem. Its upper bound also implies $c<1$.
+To treat closed matching arms, use open long crossings instead. The four strips use aspect ratio four or its reciprocal after rotation. Their long crossings concatenate around the inner square because the two subcrossings of each corner square meet. This complementary construction blocks closed matching arms and will be used for the flow estimate.
+
+The next estimate uses the exploration method of \cite[Proposition 1.21]{DM}. We give a direct quadratic argument for Bernoulli queries.
+Put $a=1-\alpha/2$.
+
+\begin{lemma}
+For every sufficiently large integer $m$, at $p=c-\epsilon m^{-a}$ the long crossing of a $2m$ by $m$ rectangle and a vertical square crossing of side $m$ each have probability at least $b>0$, for fixed $\epsilon,b$.
+\end{lemma}
+\begin{proof}
+Query the starting side and explore all open components touching it, revealing their neighbours in deterministic order without repetitions. A query at distance $k\ge2$ requires a neighbour with an arm to distance $k-1$. Thus the expected number of queries under $c$ is bounded by
+$Cm\sum_{k=0}^{2m}(1+k)^{-\alpha}\le C'm^{2-\alpha}$.
+At a node of the decision tree let $x$ be the probability of success at $p$ given the answers so far. Write $\Delta$ for the difference of its two child values (open minus closed) and $X$ for the child value sampled at $c$. Then $\mathbb E_c X=x+(c-p)\Delta$ and $\mathrm{Var}_c X=c(1-c)\Delta^2$. With $G(x)=2x-x^2$, completing a square gives
+\[
+ \mathbb E_c G(X)-G(x)
+ \le 2(1-x)(c-p)\Delta-c(1-c)\Delta^2
+ \le \frac{(c-p)^2}{c(1-c)}.
+\]
+Since $G$ fixes both terminal values, summing over visited nodes yields
+\[
+ \mathbb P_c(A)\le 2\mathbb P_p(A)+
+ \frac{(c-p)^2}{c(1-c)}\mathbb E_c T
+\]
+for the crossing event $A$ and query count $T$. The last term is $O(\epsilon^2)$, so the critical lower bounds suffice for small fixed $\epsilon$.
+\end{proof}
+
+\begin{theorem}
+The limit in Theorem 1 holds only if $R_N/N\to\infty$. Moreover, if $W_{N,R_N}u_c^N\le N^B$ eventually for fixed $B$, then for some $k_B>0$ eventually
+\[
+ R_N\ge k_B(\log N)(N/\log N)^{1/a}.
+\]
+\end{theorem}
+\begin{proof}
+Take $L=4m\lceil(R+1)/m\rceil$ and sample independently on the square torus of side $L$. For each $i$ modulo $L/m$ require a horizontal crossing of
+$[im,(i+2)m]\times[0,m]$ and a vertical crossing of its left square. Each rectangle embeds injectively. Positive association gives joint probability at least $b^{2L/m}$. Lift periodically to the plane. Consecutive horizontal crossings contain subcrossings of their common square and meet its vertical crossing. Periodically repeating the choices connects a vertex to its horizontal translate by $L$. The projected closed walk decomposes into simple cycles, one of nonzero horizontal winding.
+
+Sum the oriented residual around this cycle. The potential telescopes, leaving magnitude at least $L$. The cycle lies in the strip of $m+1$ rows, hence its length is at most $L(m+1)$. Cauchy--Schwarz gives total squared residual on open strip edges at least $L/(m+1)$. Each adjacent pair of windows has its planar law since $L>2R+2$. There are $L(m+1)$ horizontal and $Lm$ vertical edges in the strip. Taking expectations gives $(m+1)^2p^2\mathcal E_p(f)\ge b^{2L/m}$. Choose $m$ large enough that $p\ge1/4$, possible since $c\ge1/3$. Then $u_p^{j-N}\le3^N\le8^N$ for $j<N$. Comparing weights as before and using $(\log u_p)'=1/(p(1-p))\ge4$ gives
+\[
+ \log(W_{N,R}u_c^N)\ge4\epsilon Nm^{-a}-C(1+R/m)-2\log(m+1).
+\]
+Along a subsequence $R\le KN$, fix $m$ large enough that $4\epsilon m^{1-a}>CK$. Division by $N$ gives a strictly positive lower limit, precluding recovery.
+
+Finally take $m=\lfloor(\eta N/\log N)^{1/a}\rfloor$. If $R\le\delta m\log N$, then $2\log(m+1)\le(2/a+o(1))\log N$. Choose $\eta$ so $4\epsilon/\eta>B+2/a+1$, then $\delta$ so $C\delta<1$. The inequality contradicts the polynomial bound for large $N$.
+\end{proof}
+\paragraph{An interface refinement.}
+The same conclusions hold with $a=1-\gamma/2$ whenever $0<\gamma<1$ and the critical probability of arms of both colours from a unit box to distance $k$ is $O(k^{-\gamma})$. We use nearest neighbours for open paths and allow diagonal steps for closed paths, as in \cite[Section 2.2]{BN}. If each colour has one-arm bound $O(k^{-\alpha})$ with $\alpha<1/2$, opposite monotonicity bounds the joint probability by the product, allowing $a=1-\alpha$.
+
+Triangulate each unit face by joining a fixed closed centre to its corners. Add four exterior vertices, joined cyclically and each joined to every site of its respective side. Colour left and right open, top and bottom closed. Starting at the left--top edge, follow the interface through each triangle to the unique other bichromatic edge, querying its third vertex only if unknown. The two endpoints remain connected in their colours to left and top respectively. Stop on reaching right or bottom. This decides the crossing by planarity, since the interface starting on the boundary must exit through another boundary edge and closed paths through face centres compress to closed paths with diagonal steps.
+
+For a queried site at distance $k\ge3$ from the boundary, the entering edge already supplies arms of both colours to the boundary. If its closed endpoint is a face centre, use the next corner on its closed path. Both arms start within a unit box of the site. Thus the query probability is $O(k^{-\gamma})$. Summing over $O(m)$ sites per distance yields $\mathbb E_c T=O(m^{2-\gamma})$, as needed in the quadratic estimate.
+\section{Removing the penalty}
+Define $a_{N,R}$ by minimizing $q_N$ subject to $q_j=0$ for $j<N$, with value $+\infty$ if infeasible.
+\begin{theorem}
+Feasibility is equivalent to $R\ge N$. In that range the minimum is rational and at least $1/((N+1)\binom RN)$. Moreover
+\[
+ a_{N,R_N}^{1/N}\longrightarrow (1-c)/c
+ \quad\Longleftrightarrow\quad R_N/N\longrightarrow\infty .
+\]
+\end{theorem}
+\begin{proof}
+The horizontal sum used in the finite lower bound must now come entirely from degree $N$. This proves necessity of $R\ge N$ and the bound. Rationality follows by rational elimination and least squares on the remaining free variables. The accompanying script \texttt{exact.py} verifies the horizontal certificate and solves the constrained normal equations over the rationals. It gives $a_{1,1}=5/4$, $a_{1,2}=331/328$ and detects infeasibility at $(N,R)=(2,1)$.
+
+Write $t_T(x)=t_{T-x}$ with $T-x=\{v-x:v\in T\}$ for the coefficients at root $x$, extending by zero for empty or unavailable indices. For a site set $S$ of size at most $N+1$ and $x\in S$ put
+\[
+ U_S(x)=x_1+\sum_{T\subseteq S\setminus\{x\}}t_T(x).
+\]
+On a positive edge $e=(y,z)$ of $S$, let $r_{e,T}$ denote the output coefficient translated to this edge. Evaluating on the indicator of $S$ gives
+\[
+ U_S(z)-U_S(y)=\sum_{T\subseteq S\setminus\{y,z\}}r_{e,T}.
+\]
+By subset inversion the constraints are equivalent to constancy on each connected component.
+
+Replace $U_S$ by its mean on each component, subtract $x_1$, and invert the subset sum to obtain coefficients $g$. This commutes with translation and preserves the zero constant. Starting with $t=0$ yields support only on connected rooted sets: on a disconnected set toggling a site outside the root component leaves that component unchanged in every subset containing the root. The paired terms cancel. Connected sets have radius at most $N$, proving feasibility.
+
+For general input of radius $D$ we claim
+\[
+ \|g-t\|_2\le C^N\Big(\sum_{j<N}q_j\Big)^{1/2},
+ \qquad \mathrm{radius}(g)\le D+N+2.
+\]
+Indeed the correction on a rooted set $W$ is the alternating sum over $x\in S\subseteq W$ of the change at $x$, with sign $(-1)^{|W|-|S|}$. Fix the root component $P$ and express the change by averaging differences along fixed simple paths in $P$ from $x$ to each vertex. Each edge has multiplier of modulus at most one depending only on $P,x$. For a term $r_{e,T}$ the possible sets are exactly those satisfying
+\[
+ P\cup T\subseteq S\subseteq W\setminus\partial P ,
+\]
+where $\partial P$ is the external vertex boundary. Cancellation leaves only $W=P\cup T\cup B$ with $B\subseteq\partial P$. Every point of $P$ is within $N$ steps of either endpoint, and points of $T$ are within $D+1$ of both endpoints for nonzero input residuals. This gives the radius bound.
+
+Counting modulo translation, each row has at most exponentially many terms by choosing $P,T$ inside $W$ and an edge. For each input column fix the edge position. Possible connected $P$ containing the edge are encoded by walks of length at most $2N$ traversing a spanning tree from the tail. There are at most $N+1$ choices of root and at most $2^{4(N+1)}$ choices of $B$. Both absolute row and column sums are bounded by $C^N$ after increasing $C$, giving the claim by Cauchy--Schwarz.
+
+For $R_N/N\to\infty$ use the truncated centroid with $D=R_N-N-2$ for all sufficiently large $N$. The lower-degree sum is bounded by $C_b\max(1,u_b^{-N})e^{-\kappa_b D}$, so the correction norm has $N$th root tending to zero. Its top output norm is at most $\sqrt8$ times that norm by the partial permutation estimate. The triangle inequality gives upper root limit at most $1/u_b$ for the squared cost. Let $b\uparrow c$. The lower bound and necessity follow from $a_{N,R}\ge W_{N,R}$ and the strict exponential gap on every bounded-ratio subsequence.
+\end{proof}
+
+\section{A reciprocal construction by flows}
+Use translation-invariant arrays $J_T(e)$ indexed by a positive edge $e$ and a set of at most $N$ sites disjoint from its endpoints $\partial e$. Set $J_\varnothing(e)={\bf1}_{e\ {\rm horizontal}}$. Require every site of $T$ to be within sup distance $R$ of both endpoints for a nonzero entry. For $|S|\le N$ impose
+\[
+ K_S(e)=J_{S\setminus\partial e}(e),\qquad
+ \operatorname{div}K_S=0 .
+\]
+Let $b_{N,R}$ be the minimum sum of squares of entries with $|T|=N$ over both edges based at zero, with the same convention for infeasibility.
+\begin{theorem}
+The flow problem is feasible precisely for $R\ge N$. When feasible its value is rational and
+\[
+ b_{N,R}\ge\frac{2^N}{(N+1)\binom RN},\qquad a_{N,D} b_{N,R}\ge1\quad(D\ge N).
+\]
+Its $N$th root tends to $u_c$ precisely along sequences with $R_N/N\to\infty$.
+\end{theorem}
+\paragraph{Pairing.}
+The equations are finite modulo translation and omission of zero rows, so rationality follows as before. Pair the residual of an exactly constrained potential with $J$ over all degrees. Each coefficient rooted at $x$ with free set $S$ has multiplier equal up to sign to the divergence of $K_S$ at $x$, since the opposite endpoint is deleted in forming the residual. Only the imposed field contributes. Thus the top degree pairing equals one, giving the product bound by Cauchy--Schwarz. The product need not equal one. For example, \texttt{flow.py} constructs the divergence equations and solves the rational optimality system, giving $b_{1,1}=2$ and hence $a_{1,1}b_{1,1}=5/2$. It also gives $b_{1,2}=18/13$ and $b_{2,2}=34693663/6257818$. Taking $D=N^2$ proves the lower exponential bound at every flow radius.
+
+\paragraph{Two columns.}
+For nonempty $S$, $K_S$ has finite support. Its total horizontal flux from column zero to column one vanishes by summing divergence on the left half-plane. Sum these identities with weights $(-1/2)^{|S|}$ over vertical translation classes of nonempty sets in these two columns of vertical span at most $R$, with at most one site per height and at most $N$ sites. Translating each edge to height zero enumerates all such sets without quotienting. Each nonempty set avoiding height zero and of size below $N$ cancels against the two extensions by either endpoint. If adding height zero violates the span bound, the unextended entry was zero by locality. The singleton endpoints contribute $-1$ together. Hence the sum of surviving size-$N$ entries equals $(-2)^N$. There are $2^N(N+1)\binom RN$ possible entries by the gap count applied to heights, with two column choices per site. This proves necessity of $R\ge N$ and the stated finite bound.
+
+\paragraph{Constructing flows.}
+For a face function let its curl on an edge be its value on the left face minus that on the right, so the vertical coordinate gives unit horizontal flow. Take face coefficients $h_T(F)$ through order $N$, with empty coefficient the vertical coordinate. Put
+\[
+ V_S(F)=\sum_{T\subseteq S}(-1)^{|T|}h_T(F).
+\]
+Join the faces around each site of $S$ cyclically. Replace $V_S$ by its average on each resulting component and apply the same signed transform again, obtaining $g$. The transform is involutive by inclusion-exclusion. For an endpoint $x$ of an edge, the curl of the averaged $V_S$ vanishes there whenever $x\in S$. Inverting over $S\setminus\{x\}$ gives equality of the curls of $g_T$ and $g_{T\cup\{x\}}$ on that edge for $x\notin T$, $|T|<N$. Thus restricting these curls to free edges gives a feasible flow once the radius is checked. Translation adds a constant only to the empty coefficient before and after this operation.
+
+With zero nonempty input only eight-neighbour connected sets touching the root face survive. Indeed a site outside the touching component can be toggled without effect in every subset. The touching component is unique since all corners of a face are eight-neighbours. A set of at most $N$ such sites lies within distance $N$ of both endpoints of each bounding edge of that face. Thus $R=N$ suffices.
+
+On differences with zero empty term the averaging and inversion operator has norm at most $C^N$ for the square sum at a fixed face over all sets of size at most $N$. To see this, expand the change at output $(W,F)$ according to the eight-neighbour component $A$ touching $F$ in the intermediate subset $S$. For an input $(T,G)$ the face $G$ touches $A$, and the multiplier before signs depends only on $F,G,A$. The sum over
+$A\cup T\subseteq S\subseteq W\setminus\partial_8 A$
+cancels unless $W=A\cup T\cup B$ with $B$ in the external eight-neighbour boundary. Row counts are exponential by choosing $A,T$ in $W$ and one of at most $4N$ faces. For a column, enumerate $A$ touching $G$ by tree traversals of length at most $2N$, then choose $F$ and $B$. This again gives exponential counts modulo translation. The same description shows that input radius $M$ increases by at most $N+4$ including passage to edge coefficients.
+
+Fix $c<d<1$. Closed eight-neighbour sites at density $1-d$ are strictly subcritical. Indeed at $c$ the open long crossings in the four strips used above form a blocking circuit with uniformly positive probability by positive association. A closed diagonal step cannot cross a nearest-neighbour open path. Independence across scales gives a closed one-arm power bound and hence absence of an infinite closed cluster at $c$. Thus $1-d<1-c$ is below the matching graph threshold.
+
+Join faces cyclically around all closed sites. Every nontrivial component consists of faces touching one closed eight-neighbour cluster. Its diameter at a fixed face has an exponential tail by \cite[Theorem 3]{AV}. Write the mean vertical coordinate in the component as $y+\psi$, where $y$ is the face height. Reflection gives mean zero for $\psi$. Setting $\psi$ to zero on components of diameter above $M$ gives a radius-$(M+3)$ approximation with $L^2$ error at most $C_d e^{-\kappa_d M}$. Indeed one explores from the face until exhaustion or until two discovered faces exceed the diameter cutoff.
+If $D_x$ counts the closed matching cluster at a corner $x$ of the fixed face (zero at an open site), its face component has diameter at most $\max_x D_x$. Indeed a chain of $j$ sites spans at most $j-1$ in sup distance, and passing to incident faces adds at most one. Thus Theorem 3 of \cite{AV} and a union over four corners bound the squared approximation error by $4C\sum_{j>M}j^2 e^{-\lambda j}\le C' e^{-\lambda M/2}$. One may take $\kappa_d=\lambda/4$ in the norm bound.
+
+Expand both potentials in products of $(\omega_x-d)/d$, of squared one-site norm $1/u_d$. Write $h,h'$ for their coefficients through order $N$. The full potential has zero curl across edges incident to closed sites. Setting the corresponding variable to $-1$ and using orthogonality on the remaining sites gives precisely the endpoint equalities above. This restriction is continuous in $L^2$ since the conditioning event has positive probability. Hence the averaging operator fixes $h$. Parseval gives
+\[
+ \|h-h'\|\le C_d\max(1,u_d^{N/2})e^{-\kappa_d M}.
+\]
+Taking $M=\lfloor R_N/4\rfloor$ and applying the operator to $h'$ gives coefficients within the required radius for large $N$. When $R_N/N\to\infty$, the error after repair has $N$th root tending to zero. The curl has norm at most $\sqrt8$, and the exact top coefficients have squared norm at most $u_d^N\mathbb E_d\psi^2$. This proves the upper root bound $u_d$. Let $d\downarrow c$.
+
+\paragraph{The obstruction for flows.}
+Fix a large scale $m$ and $d=c+\epsilon m^{-a}$ with $a=1-\alpha/2$, reducing $\alpha>0$ to accommodate both one-arm bounds. At criticality, closed eight-neighbour vertical crossings have a positive lower bound in squares and tall rectangles of aspect ratio two by the upper bound for complementary open horizontal crossings and planar matching \cite[Theorem 1.1 and Remarks 2.3--2.4]{Zeng}. The query argument applies with eight neighbours and closed states. Thus the bounds persist at $d$ for small fixed $\epsilon$. Put $L=8m\lceil(R+4)/m\rceil$. As in the horizontal winding construction, with probability at least $\exp(-CL/m)$ there is a vertically winding closed eight-neighbour walk. Intersecting diagonal steps can be joined since their endpoints are eight-neighbours. The dual squares surrounding successive closed sites share at least one corner. Following their perimeters in the lift and decomposing the projected walk therefore yields a simple vertically winding dual cycle crossing only edges with a closed endpoint.
+
+For $z_x=(\omega_x-d)/d$, start with the divergence-free field $\sum_{|S|\le N}K_S z_S$, where $z_S=\prod_{x\in S}z_x$. Add a divergence-free correction of degree $N+1$. For each such $S$ take the field $H_S(e)=J_{S\setminus\partial e}(e)$ on edges internal to $S$, zero elsewhere. Use as correction coefficient its orthogonal projection onto the cycle space of the induced graph on $S$, extended by zero.
+
+At $x\in S$, using $\operatorname{div}K_{S\setminus\{x\}}(x)=0$, the internal divergence equals minus the signed sum on exiting edges of $J_{S\setminus\{x\}}$. Summing squared divergences modulo translation costs at most $8\|J_N\|^2$, by four neighbours and two choices of the added endpoint. On each component a mean-zero function satisfies $\|v\|\le(N+1)\|\nabla v\|$ by summing differences along simple paths and averaging. The discarded gradient $\nabla v$ thus has norm at most $(N+1)\|\operatorname{div}H_S\|$ by pairing with $v$.
+
+Call the corrected field $Q$. Compare it on $e=(x,y)$ with
+\[
+ (1+z_x)(1+z_y)\sum_{T\cap\partial e=\varnothing,\ |T|\le N} J_T(e)z_T .
+\]
+This vanishes at a closed endpoint and agrees through degree $N$. At degree $N+1$ the difference consists of the discarded gradients and the two single-endpoint extensions of $J_N$. Degree $N+2$ has only the double extension. Orthogonality, with $d$ bounded away from zero and one, gives
+\[
+ \sum_{e\ {\rm based\ at}\ 0}\mathbb E_d[Q(e)^2{\bf1}_{\text{closed endpoint}}]
+ \le C(N+1)^2 u_d^{-N}\|J_N\|^2 .
+\]
+
+Use periodic site inputs on the torus. The single-edge law is unchanged since a nonzero projection requires an original internal edge with nonzero coefficient, hence diameter at most $2R+2$ for $S$. At a fixed edge the union of all contributing sets has coordinate span at most $4R+5<L$, since each lies within distance $2R+2$ of an endpoint. Every fixed nonempty coefficient field is finitely supported and divergence free. It is the curl of a finitely supported face function, by integration on the dual lattice (elementary squares have zero circulation and the exterior value is set to zero). Summing translates by multiples of $L$ preserves this curl representation on the torus. Translates of a monomial by these periods are identical, so only the empty coefficient contributes net flux across the winding cycle. Its magnitude is at least $L$. The cycle has length at most $L^2$, so the sum of squared flow over all edges with a closed endpoint is at least one on this event. Taking expectations yields
+\[
+ \log(b_{N,R}u_c^{-N})\ge 4\epsilon Nm^{-a}-C(1+R/m)-2\log L-2\log(N+1).
+\]
+For $R\le KN$ choose a fixed sufficiently large $m$ as before. The strictly positive lower exponential gap proves necessity. This also gives the same polynomial-accuracy radius obstruction by choosing $\eta$ small enough to absorb the additional logarithm. $\square$
+
+\section{Duality at fixed degree}
+
+Let $\alpha_N=\inf_R a_{N,R}$ and $\beta_N=\inf_R b_{N,R}$. The strict inequality for $N=R=1$ disappears in the limit.
+\begin{theorem}
+For every $N\ge1$, $\alpha_N\beta_N=1$.
+\end{theorem}
+
+Complete each coefficient space in the counting $\ell^2$ norm modulo translations. Write $e+Lf$ for all residuals below degree $N$ and $Df$ for the last one, with $e$ the imposed horizontal field. Both operators are bounded by finite row and column multiplicity. The component averaging correction above, with imposed field zero, gives
+$\operatorname{dist}(f,\ker L)\le C^N\|Lf\|$ by continuity. Indeed the homogeneous repair maps into $\ker L$ and fixes this kernel, and its bounded error operator extends from finite support by density. Thus $L$ has closed range. The affine correction also shows that finite support is dense among feasible potentials, by truncation followed by repair. Consequently the closest point $v$ to zero in the closure of $\{Df:Lf=-e\}$ has squared norm $\alpha_N$, positive by pairing with a finite feasible flow.
+
+Put $J_N=v/\alpha_N$. Orthogonality to $D\ker L$ gives $-D^*J_N=L^*J_{<N}$ by the closed range theorem. Pairing with a feasible potential gives $\langle e,J_{<N}\rangle=1$. Reflection reverses the sign on edges whose orientation it reverses. Reflect across the horizontal axis and average to remove the vertical constant without changing the unique nearest point. Testing one coefficient at a time gives the divergence equations at sites outside $S$. At sites in $S$ they follow by deleting that site. This constructs a square-summable flow of top energy $1/\alpha_N$.
+
+We show that finite flows are dense at each fixed degree. For a prefix through degree $n$ and $|S|=n+1$ let
+\[
+ L_S=\sum_{T\subsetneq S}(-1)^{|S|-|T|+1}K_T .
+\]
+This field is divergence free. On an edge incident to $x\in S$, pair subsets differing by $x$ to obtain $K_{S\setminus\{x\}}$. Integrate $L_S$ on the dual lattice, possible by zero divergence. Retain the dual edges crossing primal edges with exactly one endpoint in $S$. On each nontrivial component subtract the mean of the integrated values, setting isolated vertices to zero. Use the curl of these values on free edges and retain the prescribed entries on incident edges. Divergence vanishes outside $S$ by the curl identity and inside by deletion.
+
+The retained graph has even degrees by counting changes of membership around a square. Each component with edges has an Euler tour of length $4\le l\le4(n+1)$. The sum of squared centered values is bounded by the corresponding sum along the tour centered at its own mean, since every vertex occurs. The cyclic difference operator has nonzero squared singular values $4\sin^2(\pi j/l)$, $1\le j<l$, by the discrete Fourier basis. Its inverse squared gap is at most $l^2/32$ by concavity of sine on $[0,\pi/4]$. Each input entry occurs at most twice, by adjoining either endpoint. Hence the centered values have total squared norm at most $(n+1)^2\|J_n\|^2$. Taking curl costs at most eight in squared norm. This linear extension preserves finite support, since only shapes with a nonzero retained entry can contribute.
+
+Subtract this extension from a given flow at its last level. The difference for each nonempty $S$ is a divergence-free field vanishing on all incident edges. Retain finitely many translation classes and integrate each representative on faces. Clip the primitive to $[-M,M]$. Its gradient converges in $\ell^2$ by dominated convergence and still vanishes across incident edges. For fixed $M$ multiply by a radial cutoff equal to one up to radius $R$ containing these edges, zero beyond $R^2$, and linear in log radius between. Its squared gradient sums to $O(1/\log R)$ by counting $O(k)$ edges at radius $k$ with differences $O(1/(k\log R))$. The product rule bounds the squared error by twice the gradient tail plus $O(M^2/\log R)$. Translating the resulting finite fields and adding back the bounded extension of an approximated prefix proves density by induction from degree zero. Thus $\beta_N\le1/\alpha_N$, and the finite pairing gives the reverse bound. $\square$
+
+
+\section{Comparison with the matching lattice}
+
+Recall that $\beta_N=\inf_R b_{N,R}$. Add both diagonals of every unit square to the lattice and impose the vertical field. Write $a_N^*$ for the infimum of the exactly constrained top energy on this matching lattice over all finite radii. More explicitly, put $g_\varnothing(x)=x_2$ and write $g_T(x)=(-1)^{|T|}f_T(x)$ for the nonempty potential coefficients rooted at $x\notin T$. These are translation invariant and vanish outside some finite radius. With $U+x=U\cup\{x\}$, the constraints read
+\begin{equation}\label{eq:match-exchange}
+ g_U(x)+g_{U+x}(y)=g_U(y)+g_{U+y}(x)
+\end{equation}
+for matching neighbours $x,y$ outside $U$, $|U|<N$. Thus $a_N^*$ is the infimum of
+\[
+ E_N=\sum_{[T,xy]}(g_T(x)-g_T(y))^2,
+\]
+where $|T|=N$, $T$ misses both ends of the matching edge $xy$, and brackets identify simultaneous translates, counting each undirected edge once.
+
+\begin{theorem}
+For every $N\ge1$,
+\[
+ \beta_N\le a_N^*\le 5(N+1)^2\beta_N,\qquad 1\le\alpha_N a_N^*\le5(N+1)^2.
+\]
+\end{theorem}
+\begin{proof}
+\textit{From potentials to flows.}
+Fix a square face $F$ with corner set $C$, and a set $U$ disjoint from $C$. Write $k=N-|U|\ge0$. For $I=\{x_1,\ldots,x_j\}\subset C$ with $j\le k+1$ put
+\[
+ W(I)=\sum_{i=1}^j g_{U\cup I_i}(x_i),\qquad I_i=\{x_m:1\le m<i\}.
+\]
+All corners are matching neighbours, so adjacent interchanges preserve this sum by \eqref{eq:match-exchange}. For $k=0,2$ let $h_U(F)$ be the mean of $W$ over sets of size $k+1$. For $k=1$ let $A,B$ be the means over the two diagonals and the four sides, respectively, and put $h_U(F)=(A+B)/2$. For $k>2$ use the mean over singletons. Define
+\[
+ h_{U\cup P}(F)=h_U(F)-W(P),\qquad P\subseteq C,\quad |P|\le k .
+\]
+The empty face coefficient is the vertical face coordinate plus a constant, since translating by $v$ adds $v_2$ to each nonempty sum $W(I)$ with $U=\varnothing$. This increment cancels for nonempty $P$. We may subtract the constant from the empty coefficient alone after taking these differences, since only curls enter the flow. Nonempty coefficients have finite support modulo translations. Indeed any nonzero term with $U\ne\varnothing$ requires $U$ near a corner, and for $U=\varnothing$ only subsets of the corners occur.
+
+Place $x\in P$ last in the sum. Removing it adds the same $g_{(U\cup P)\setminus\{x\}}(x)$ on both faces across an edge incident to $x$. Thus the curls satisfy endpoint deletion. They are divergence free and the empty curl is the horizontal unit field. Restriction to free edges gives a finite-radius flow.
+
+Keep the original empty coefficient in the following algebra. For a free side $uv$ and $T=U\cup P$ of size $N$, necessarily $|P|=k\le2$. Put
+\[
+ q=h_T(F)-\tfrac12(g_T(u)+g_T(v))
+   =h_U(F)-\tfrac12(W(P+u)+W(P+v)).
+\]
+Across the side the difference of the two $q$'s gives the flow, so its top energy is at most $2\sum q^2$ over face-side incidences modulo translations. For fixed $F,U$, sum over the admissible pairs $(P,uv)$. When $k=0,2$, the indexing sets for $W$ are singletons or their complements. In cyclic order write their values as $w_1,\ldots,w_4$. Expanding gives
+\[
+ 2\sum q^2=\tfrac12((w_1-w_3)^2+(w_2-w_4)^2).
+\]
+When $k=1$ each diagonal $i$ pairs with each side $j$ at their unique common corner. Writing $w_i=W(i)$, expansion about the two means gives
+\[
+ 2\sum q^2=\tfrac12\sum_{i,j}(w_i-w_j)^2-4(A-B)^2.
+\]
+In every difference list the common corners first. The remaining difference is a top coefficient difference on the exchanged edge, with free set $U$ augmented by the common corners. Given this edge, free set and face, the exchange is unique. A diagonal belongs to one face and an axial edge to two. Thus $2\sum q^2\le E_N$ globally, proving the first inequality.
+
+\medskip
+\noindent\textit{From flows to potentials.}
+Start with any finite-radius flow through degree $N$ and write $k=N+1$. Integrate $K_T$ on the dual lattice to get face potentials $h_T$ with these curls. Take the vertical coordinate for $T=\varnothing$ and zero exterior value otherwise. For nonempty $T$ the fields have finite support and only finitely many shapes occur up to translation, since an entry comes from a free coefficient by adjoining at most two endpoints. For $|S|=k$ use the auxiliary potential
+\[
+ h_S=\sum_{T\subsetneq S}(-1)^{k-|T|+1}h_T .
+\]
+On an edge incident to $x\in S$, pairing terms with and without $x$ leaves precisely the curl of $h_{S\setminus\{x\}}$. We use this extra layer one set at a time, without summing its norms.
+
+Take the dual edges crossing primal edges with exactly one end in $S$. On each nontrivial component let $r_S$ be $h_S$ minus its component mean, and put $r_S=0$ elsewhere. The Euler tour estimate in the preceding section applies to precisely these centered values. Consequently
+\[
+ \sum_{[S],F}r_S(F)^2\le\frac{(4k)^2}{32}\,2\|J_N\|^2=k^2\|J_N\|^2 ,
+\]
+where $[S]$ selects one representative and $F$ runs over all faces.
+
+We next construct a finitely supported face function $d_S$ whose differences vanish except across edges with both ends in $S$. On faces incident to each matching component $P$ of $S$, the function $h_S-r_S-d_S$ will be constant, possibly with different constants for different components.
+
+For each $P$ draw the boundaries of the closed unit squares centred at its sites. Their union is a connected plane graph, since diagonal neighbours share a corner. Its vertices are the face centres incident to $P$. Every complementary region other than the individual square interiors has a single boundary walk, allowing repeated vertices. Indeed, on the sphere a spanning tree has one boundary walk, and inserting each remaining edge splits one walk into two. All edges on these region boundaries separate a site of $P$ from a site outside $S$. Thus $h_S-r_S$ is constant along each such boundary. Extend its values on the graph to all dual vertices in each region by that constant. Individual square interiors contain no dual vertices. Subtract the exterior constant to obtain a finitely supported function $d_P$. An edge off the graph has interior in one region, so differences can occur only across primal edges internal to $P$. Every other component graph is connected and disjoint from this one, hence $d_P$ is constant there. Summing the $d_P$ gives the required $d_S$.
+
+Only finitely many translates need contribute at any face. Indeed, when all curls on edges touching $S$ vanish, $r_S=0$ and $h_S$ is constant on each component graph, so choose $d_S=0$. Otherwise a nonzero free entry of degree $N$ or $N-1$ gives $S$ by adjoining one or both endpoints. There are only finitely many such shapes. The construction is translation covariant since additive constants disappear upon exterior normalization.
+
+For $|T|\le N$ put
+\[
+ h'_T=h_T-\sum_{\substack{|S|=k\\ S\supseteq T}} d_S ,
+ \qquad h'_S=r_S\quad (|S|=k).
+\]
+The sum uses absolute positions. At the empty index it subtracts a translation-invariant constant. At nonempty indices it adds only finitely many classes of pairs $(T,F)$, by taking subsets of the finitely many supported pairs $(S,F)$ modulo translation. A free top curl is unchanged since $k$ sites cannot contain $N$ free sites and both endpoints. Endpoint deletion persists through degree $N$ because a contributing difference requires both endpoints in $S$. At degree $k$, across an edge incident to $x\in S$, the curl of $r_S$ agrees with that of $h_S-d_S$ by the component property. In the correction for $S\setminus\{x\}$ only $S$ itself can contribute on this edge. Thus deletion holds also at this last step.
+
+Finally set $g_T(x)=h'_T(F)-h'_{T+x}(F)$ on any face incident to $x\notin T$. Deletion gives independence of the face by going around $x$. Translation gives $g_\varnothing(x)=x_2+\mathrm{const}$, so reset it to $x_2$. This shifts both sides of \eqref{eq:match-exchange} equally at $U=\varnothing$. All other entries have finite radius. For matching neighbours choose a common face. Before the reset each side of \eqref{eq:match-exchange} telescopes to $h'_U(F)-h'_{U\cup\{x,y\}}(F)$. For a free top edge $xy$ the difference is $r_{T+y}(F)-r_{T+x}(F)$ on any available common face. Average the squares over the two faces for axial edges and use the unique face for diagonal edges.
+
+Group terms by $F$, the set $U$ outside its four corners $C$, and $t=k-|U|$. Each group is the graph energy on the $t$-subsets $I$ of $C$ with values $r_{U\cup I}(F)$. Exchange one corner for another with weight $1/2$ for neighbours and one for opposites. For $t=1,3$ the weighted Laplacian has spectrum $0,2,3,3$ by the Fourier basis on the square. For $t=2$ the four side subsets form a unit-weight cycle, each linked to both diagonal subsets with weight $1/2$. On mean-zero side vectors the eigenvalues are $3,3,5$, on the diagonal contrast the eigenvalue is $2$, and on vectors constant on each part they are $0,3$. The remaining groups have zero energy. Thus
+\[
+ E_N\le5\sum_{[S],F}r_S(F)^2\le5k^2\|J_N\|^2 .
+\]
+Taking the infimum over finite-radius flows proves the claim.
+Keeping the exact cyclic spectral gap gives the slightly sharper estimate
+\[
+ \alpha_N a_N^*\le \frac{5}{2\sin^2(\pi/(4k))}.
+\]
+Indeed $1/(4\sin^2(\pi/l))$ increases for $4\le l\le4k$, and the multiplicity of a free edge in the tour estimate is at most two.
+\end{proof}
+
+\section{The rate at a fixed linear radius}
+
+For $0<p<1$ put
+\[
+ \tau_m(p)=\mathbb P_p(0\leftrightarrow(m,0)),\qquad
+ \zeta(p)=\inf_{m\ge1}-m^{-1}\log\tau_m(p).
+\]
+Let $H_R(p)$ be the least $\mathcal E_p(f)$ over all functions of the radius-$R$ window at an open root, with no degree restriction. Define
+$P(t)=\sup_{0<p<c}(-\log u_p-t\zeta(p))$ for $t\ge1$.
+
+\begin{theorem}
+Uniformly for $R\ge1$ and $0<p<1$,
+\[
+ |\log H_R(p)+R\zeta(p)|\le C\log(R+2).
+\]
+For $R\ge N\ge1$,
+\[
+ NP(R/N)-C\log(R+2)\le\log a_{N,R}
+ \le NP(R/N)+6\log(R+1)+2\log(1+N\log(R+2))+C .
+\]
+In particular $N^{-1}\log a_{N,\lfloor tN\rfloor}\to P(t)$ for every fixed $t\ge1$.
+\end{theorem}
+
+Positive association makes $\tau_m$ supermultiplicative, so the infimum defining $\zeta$ is the limit. Reflection across the vertical line through $(m,y)$ and positive association give
+$\mathbb P_p(0\leftrightarrow(m,y))\le\sqrt{\tau_{2m}(p)}\le e^{-m\zeta(p)}$.
+By symmetry the bound holds in terms of sup distance. A straight path gives $\zeta(p)\le-\log p$, while simple path counting gives $\zeta(p)\ge-\log(3p)$ for $p<1/3$. In particular $0\le P(1)\le\log 3$. Subcritical exponential decay gives $\zeta(p)>0$ for $p<c$. At criticality the square crossing bound and a union over endpoint pairs give $\zeta(c)=0$, hence $\zeta=0$ above $c$ as well.
+
+\paragraph{A finite arm estimate.}
+Write $\pi_r$ for the probability of an open arm from zero to sup distance $r$, and abbreviate $\zeta=\zeta(p)$. For $m\ge2$,
+\[
+ e^{-m\zeta}\le 8m\pi_{m-1}\le64m(m-1)e^{-(m-1)\zeta}.
+\]
+For the first inequality take a simple open path to $(km,0)$. Starting at zero, cut whenever the path first reaches distance $m$ from the last cut. There are at least $k$ pieces. Record the first $k$ displacements, with $8m$ choices each. Deleting the last site of each piece gives disjoint open witnesses for arms to distance $m-1$ from the recorded starting sites. The van den Berg--Kesten inequality for increasing events \cite[Theorem 3.3]{BK} gives $\tau_{km}\le(8m\pi_{m-1})^k$. Take roots and pass to the limit. The other inequality follows by summing the two-point bound over the boundary. Thus $-m^{-1}\log(8m\pi_{m-1})$ converges locally uniformly to $\zeta$ on $(0,1)$, since $\zeta\le-\log p$. This proves continuity and gives $P(t)\ge-\log u_c$.
+
+\paragraph{An unrestricted upper bound.}
+Use the relative horizontal centroid of the component found inside the root box. On an open edge both endpoints see the entire cluster if its diameter is at most $R$. Otherwise the squared residual is at most $C(R+1)^2$. Diameter at least $R+1$ is decided in the radius-$(R+1)$ box, since reaching its boundary suffices. For $p\ge (R+1)^{-2}$ the two-point bound summed over pairs in that box, divided by $p^2$ for conditioning, suffices. For smaller $p$ put $s=(R+1)^{-2}$. Conditional on the two endpoints being open, this event requires at least $R$ additional open sites. Its probability is bounded by
+\[
+ (p/s)^R(1-s)^{-(2R+3)^2}
+ \mathbb P_s(\text{diameter}\ge R+1\mid\text{open edge}).
+\]
+Here the elementary bound $\zeta(s)\ge-\log(3s)$ alone would lose an exponential factor. Instead, for $p<1/4$ count paths to $(m,0)$ by marking $m$ right steps and allowing any other steps. Counting only simple paths for the probability and using all words for their number gives
+\[
+ \tau_m(p)\le p^{m+1}\sum_{j\ge0}\binom{m+j}j(4p)^j
+ =p^{m+1}(1-4p)^{-m-1}.
+\]
+Thus $\zeta(p)\ge\log((1-4p)/p)$. For $R\ge2$, the two-point bound at $s$ now costs at most a polynomial times $s^R$, since $(1-4s)^{-R}$ is bounded. This proves the required upper bound by $p^R\le e^{-R\zeta}$. For $R=1$ use $s=1/8$ instead and the trivial probability bound.
+
+\paragraph{A periodic strip.}
+Set $W=R+2$, $D=W-1$. By the arm estimate and symmetry, the probability of reaching the right side of the square of radius $D$ from zero inside the square is at least $e^{-W\zeta}/(32W)$. Take the last visit to column zero before reaching that side. Group the resulting crossings by the difference of endpoint heights. There are at most $4D+1$ choices. Thus for a fixed $h$, with probability at least $c_0 W^{-2}e^{-W\zeta}$ there is a connection from $(0,a)$ to $(D,a+h)$ inside $[0,D]\times[-D,D]$ for some $a$. We leave $a$ free.
+Sample independent sites in columns $0,\ldots,D$ and repeat with period vector $(W,h)$. Every interval of at most $W$ columns still has the product law. For a column interval $I$ containing the column of $v$, write $f_I(v)$ for the potential at $v$ averaged over independent fresh sites outside $I$, retaining the sampled sites inside. On open vertices put
+\[
+ \Phi(v)=\sum_{I\ni v,\,|I|=W}f_I(v)
+        -\sum_{I\ni v,\,|I|=W-1}f_I(v),
+\]
+where membership refers to columns. This potential is periodic.
+
+On an open edge $uv$, take the difference of these sums. For a step to the right the two intervals ending at the column of $u$ give identical averages at $u$, since both contain the preceding $R$ columns. The same holds at $v$ for intervals starting there. These unmatched terms cancel. For a vertical edge there are none. Among intervals containing both endpoints the two counts differ by one. Hence the horizontal increment plus the potential difference is the signed sum of the corresponding averaged residuals. To bound the cost, condition on the two sites being open and expand the original residual in orthonormal products of centred site variables away from the endpoints. If the support together with the endpoints has horizontal span $d$, the signed sum retains it with multiplicity
+$(W-d)_+-(W-1-d)_+={\bf1}_{d<W}$.
+Indeed averaging outside an interval kills exactly the products using an outside variable. Each retained product projects to distinct sites modulo the period, avoiding both endpoints. A given product on the cylinder has at most $W$ preimages, since each interval of width $W$ containing the edge allows at most one lift and every retained support fits in such an interval. Cauchy--Schwarz on each fibre and orthogonality thus bound the new squared residual times the open-edge indicator in expectation by $Wp^2\mathcal E_p(f)$.
+On the connection event take a simple path and append one right step to the periodic copy of its starting vertex. The new residuals sum to $W$. By Cauchy--Schwarz their squared sum is at least $W^2/(2W^2+1)$. Sum over all candidate edges in the rectangle and all possible final steps before taking expectations. There are $O(W^2)$ such edges, so
+\[
+ p^2 W^3\mathcal E_p(f)\ge c_1 W^{-2}e^{-W\zeta}.
+\]
+Since $e^{-\zeta}\ge p$, this proves $H_R(p)\ge c_1 W^{-5} e^{-R\zeta}$ uniformly.
+ For an exactly constrained minimizer we have $H_R(p)\le u_p^N a_{N,R}$. Taking the supremum over $0<p<c$ gives the asserted finite lower bound for $\log a_{N,R}$.
+
+
+\paragraph{Transport of coefficients.}
+On an open root let $Y$ indicate cluster diameter at least $R$ in sup distance. Let $X$ be the relative horizontal centroid on the complementary event, zero otherwise. Both are local. A cluster reaching the box boundary already has diameter at least $R$, and otherwise the entire cluster is visible. The residual of $X$ is the imposed field times $Y$.
+
+For $0\le a<b<1$ keep open sites and open each closed site independently with probability $(b-a)/(1-a)$. Write $K_{a,b}$ for expectation over these extra openings for each fixed configuration. For $a>0$ this sends the normalized variable $z_v$ at $b$ to the corresponding variable at $a$, since at a closed site its conditional mean is $-u_a$. At zero it sends it to $\omega_v$. Independence preserves the coefficients of all products. On an open edge we may use the same openings at both ends, so gradients commute with this operation.
+
+Start at $c$ with $X$ and decrease log odds by $1/N$ per step until the first density at most $(M+1)^{-4}$, where $M=(2R+1)^2-1$. There are $O(1+N\log(R+2))$ steps. Keep every degree throughout. If the current residual is the imposed field times $Y$, transport from $b$ to $a$ gives that field times $Z=K_{a,b}Y$. This is constant along open edges and equals one on $Y=1$. Adding $ZX$ therefore restores the original residual. By orthogonality and conditional Jensen the squared norm of the degree-$N$ coefficient increment is at most
+\[
+ R^2u_a^{-N}\mathbb P_b(Y=1\mid\omega_0=1),\qquad u_a^{-N}=e\,u_b^{-N}.
+\]
+Initially the squared norm is at most $R^2u_c^{-N}$.
+
+For either lattice let $k$ be the number of forward neighbours, one or three. We claim
+\[
+ \mathbb P_b(Y=1\mid\omega_0=1)\le C(R+1)^4 e^{-R\zeta(b)}.
+\]
+Indeed, some vertex in the box has an arm of radius $R$: follow a diameter path from an endpoint, or use the root if the cluster exits the box. For $16Rb\ge1$ the arm probability is at most $8R e^{-R\zeta(b)}$ by the boundary union bound. Sum over starting vertices and divide by $b$. For $16Rb<1$, mark $R$ forward steps in a simple path in one of four signed directions. Summing over the number of remaining steps bounds the unconditional arm probability by
+\[
+ 4b(kb)^R\sum_{\ell\ge0}\binom{R+\ell}{R}(8b)^\ell
+ =4b(kb)^R(1-8b)^{-R-1}.
+\]
+Choosing the first open forward neighbour at every step gives $e^{-\zeta(b)}\ge1-(1-b)^k$ by the endpoint union bound and passage to the exponential rate. Thus $(kb)^R\le C e^{-R\zeta(b)}$ in this range as well. Each squared increment costs at most $C(R+1)^6\exp(NP(R/N))$, including the starting density by continuity.
+
+Transport from the last density $b$ to zero and now put $Z=K_{0,b}Y$.
+For each fixed set $B$ of open nonroot sites in the window,
+\[
+ Z(B)=\sum_{D\supseteq B} {\bf1}_{Y(D)=1}
+ b^{|D|-|B|}(1-b)^{M-|D|}.
+\]
+Here the root is always open. Even at density zero we use the
+opening kernel pointwise on deterministic inputs.
+For each set $B$ of at most $N$ other open sites in the box, multiply $Z(B)$ by the full relative centroid of the root cluster in this configuration, with everything else closed. Call the result $G(B)$. Truncate the transported polynomial to degree $N$ and add coefficients
+\[
+ d_T=\sum_{B\subseteq T}(-1)^{|T|-|B|}G(B),\qquad |T|\le N .
+\]
+Test an open edge with at most $N-1$ more open sites in the union of its two windows, all other sites closed. Each root sees at most $N$ other open sites. None outside its window can be connected to it. Truncation leaves the evaluations unchanged, and inversion adds the actual relative centroid times the common $Z$ at each endpoint. This cancels the residual. Inverting on the union excluding the two endpoints proves every lower coefficient vanishes. Constant terms can be dropped.
+
+For the final degree-$N$ correction, $|G(B)|\le R Z(B)$ and $0\le Z\le1$. Weighted Cauchy--Schwarz gives
+\[
+ |d_T|^2\le R^2(1+1/M)^N\sum_{B\subseteq T} M^{N-|B|}Z(B).
+\]
+Expand $Z(B)$ by the completed set $D\supseteq B$ of open nonroot sites. A contributing $D$ has $m=|D|\ge R$. For $|B|=j$ there are $\binom mj\binom{M-j}{N-j}$ choices of $(B,T)$ with $B\subseteq D\cap T$. Set $s=R^{-2}$ for $R\ge2$. The weight after summing these choices is at most
+\[
+ M^{m-j+2(N-j)}b^{m-j}
+ =s^{m-N}(Mb/s)^{m-N}(M^3b)^{N-j}.
+\]
+Both ratios are at most $1/2$. Indeed $M=4R(R+1)$ and $b\le(M+1)^{-4}$ give $Mb/s\le R^2/M^3$ and $M^3b\le1/M$. For each fixed completion $D$, summing the geometric factor $(M^3b)^{N-j}$ over $0\le j\le N$ costs at most two. Moreover
+\[
+ \frac{s^{m-N}}{u_s^{-N}s^m(1-s)^{M-m}}
+ =(1-s)^{-(M-m+N)}
+ \le \exp\!\left(\frac{Ms}{1-s}\right)\le e^8
+\]
+since $m\ge R\ge N$ and $R\ge2$. This comparison counts each completed configuration only once after the sum over $j$.
+Sum over distinct completions $D$ with $Y(D)=1$ and use $(1-s)^{M-m+N}\ge c_0>0$ to bound the total squared correction by
+\[
+ C R^2 u_s^{-N}\mathbb P_s(Y=1\mid\omega_0=1)
+ \le C(R+1)^6\exp(NP(R/N))
+\]
+for large $R$. The squared norm of the total is at most the number of summands times the sum of their squared norms. The top difference operator has uniformly bounded norm. Enlarge the constant for bounded $R$. The function $P$ is finite and convex, hence continuous for $t>1$. At $t=1$ there is no rounding error. $\square$
+
+
+\paragraph{Corollary for the matching lattice.}
+Write $a^*_{N,R}$ for the minimum defining $a_N^*$ with radius restricted
+to $R$. Define $H^*_R,\zeta^*,P^*$ as above using matching edges, counting
+each unoriented edge once, with threshold $c^*=1-c$. Both estimates of
+the preceding theorem and its fixed-ratio limit hold with stars, and
+$P^*(1)=\log 3$.
+
+\begin{proof}
+Write $\xi=\zeta^*(p)$. Rotate the vertical field to the horizontal. At density $1-c$ matching crossings of squares have probability bounded below by planar matching and the critical square bounds above. Thus the matching model cannot be subcritical there by exponential decay \cite[Theorem 3]{AV}, and the endpoint union bound gives $\zeta^*(1-c)=0$. Conversely, nearest-neighbour circuits of the complementary colour surround the origin in infinitely many disjoint annuli almost surely. Indeed four fixed-aspect rectangle crossings suffice in each annulus, with a uniform positive lower bound by positive association and the rectangle bounds of \cite[Theorem 1.1 and Remarks 2.3--2.4]{Zeng}, and disjoint annuli are independent. These circuits block matching paths since a diagonal step cannot cross an axial edge away from its endpoints. Thus there is no infinite matching cluster at $1-c$, proving the asserted threshold identity.
+Reflection, the finite arm estimate and continuity are unchanged since
+each step changes sup distance by at most one. The periodic strip proof also covers diagonal steps, since they cross one column boundary. The straight path and simple path bounds now give
+$\xi\le-\log p$ and $\xi\ge-\log(7p)$, respectively.
+
+Put $s=1-(1-p)^3$. From any current site inspect the three forward
+neighbours in the next column and choose the first open one in a fixed
+order of offsets, stopping on failure. Starting at an open origin,
+the unconditional probability of an open origin and $m$ successes is
+$p s^m$. A union over the $2m+1$ possible heights gives
+$p s^m\le(2m+1)e^{-m\xi}$.
+Marking $m$ forward steps in a simple path to $(m,0)$ gives
+$\tau_m^*\le p^{m+1}3^m(1-8p)^{-m-1}$ for $p<1/8$.
+Consequently
+\[
+ \log((1-8p)/(3p))\le\xi\le-\log s
+ \qquad(0<p<1/8).
+\]
+Since $s/u_p\to3$, this proves $P^*(1)\ge\log 3$. Appendix A proves the reverse inequality by selecting a shortest open path, giving $P^*(1)=\log 3$.
+
+For the centroid upper bound take $q=R^{-2}$ for large $R$.
+Diameter at least $R+1$ still needs $R$ open sites besides the
+edge endpoints. For $p<q$ the conditional likelihood comparison
+therefore costs at most $C(p/q)^R$. At $q$ the pair bound costs
+at most a polynomial in $R$ times $(3q)^R$, by the marked-step
+estimate. Their product suffices since
+$(3p)^R\le C s^R\le C e^{-R\xi}$ in this range.
+For bounded $R$ take $q=1/16$ and use the trivial bound at $q$.
+
+Transport and inversion are unchanged. In particular $Y=1$ needs
+$R$ other open sites besides the root, and a path with at most $N$
+edges stays in the radius-$R$ box. The operator on top coefficients
+still has bounded norm by the bounded degree. The terminal estimate uses only the number of sites and the diameter event, so its constants also apply to this lattice.
+\end{proof}
+
+
+
+\section{Analyticity in the site density}
+Campanino, Chayes and Chayes \cite{CCC} used irreducible cylinders for Bernoulli bond percolation. D'Alimonte and Gassmann \cite[Theorem 1.2]{DG} prove joint analyticity in the edge parameter and the nonzero displacement for the subcritical random-cluster model with cluster weight at least one. We need analyticity in the site density along a fixed axis. We give the renewal argument for both site models, counting sites and requiring equal heights at the cuts. In this section $c,\zeta$ refer to the chosen graph. Fix $0<p<c$, put $q=1-p$ and $r=\exp\zeta(p)$.
+
+\begin{lemma}
+The function $\zeta$ is real analytic on $(0,c)$.
+\end{lemma}
+\begin{proof}
+In the strip of columns $0,\ldots,m$, count finite connected sets $A$ containing the origin, with just one site in each extreme column. The right height is unrestricted. Set $n=m+1$ and assign weight $p^{|A|}q^{b(A)}$, where $b(A)$ counts distinct vacant neighbours inside the strip. Write $B_n$ for the sum and $F_n$ for the sum with no cut. A cut means consecutive columns containing one site each at the same height. Even for eight neighbours, the two extra possible neighbours across the interface are already counted as vertical neighbours of the opposite site. Thus weights multiply, also for pieces of width one. Translating the next piece to the joining height is unique. With ordinary generating functions in $z$ indexed by $n$, we have $B=F+F^2+\cdots$.
+
+The equal-height restriction matters already for two diagonally adjacent sites. Their internal vacant boundary has size six, whereas the two separate one-column boundaries have total size four. The script \texttt{cuts.py} checks $B=F+FB$ by size, width and boundary size through seven sites for four neighbours and six sites for eight neighbours.
+
+By reflection, $B_n\le\sum_y e^{-\zeta\max(m,|y|)}\le C_p n r^{-m}$. Conversely, full-plane origin clusters containing $(m,0)$ of size at most $Km$ have total probability $\exp(-m\zeta+o(m))$ for large fixed $K$, by the volume tail \cite{AV}. Extend the lowest site in each extreme column horizontally outwards one step. The new weight is at least $p^2q^{16}$ times the old one. Restricting the boundary to the strip only increases it. Translate the left tip to the origin. Deleting both tips and specifying the former root recovers the input with at most $Km$ choices. Thus
+\[
+ \sum_{n=m+3}^{Km+2}B_n\ge (Km)^{-1}p^2q^{16}\exp(-m\zeta+o(m)).
+\]
+This proves that $B$ has radius $r$.
+
+
+We show $F_n\le C\exp(-(\zeta+\eta)m)$ for some $\eta>0$. Take $\epsilon=10^{-5}$ and then a sufficiently large integer $L\ge1/\epsilon$, with $h=L+1$. Starting at the origin as first anchor, remove its component inside its closed sup ball of radius $L$. Subsequently choose an unremoved site adjacent to a removed component that can reach distance $L$ in the remaining set. Remove its component in its own ball and repeat. Fix deterministic tie breaking. Each new anchor has a parent anchor at distance at most $h$. At termination each site lies within $2L+1$ of some anchor. Otherwise, on a path to that site from the origin the first site after the last removed site could serve as a further anchor.
+
+For $m>L$ the $k$ removed pieces witness disjoint open arms to radius $L$. Plane rooted tree shapes with $k$ vertices number at most $4^k$, and each edge has at most $(2h+1)^2$ displacements. The tree and displacements specify the anchors. By \cite[Theorem 3.3]{BK} and the arm bound the total weight with $k>(1+\epsilon)m/L$ is at most
+\[
+ \sum_{k>(1+\epsilon)m/L}(C L^3 e^{-\zeta L})^k.
+\]
+Indeed these weights are probabilities of distinct strip root clusters. Taking $\log(CL^3)/L<\epsilon\zeta/4$ gives the required gap here.
+
+Otherwise follow the chain from the root to an anchor covering the right endpoint. Write $x_0,\ldots,x_s$ for its horizontal coordinates and $M_i$ for their running maximum. Since $M_s\ge m-2h$ and $s\le k$,
+\[
+ \sum_{i=1}^s(h-\Delta M_i)\le 3\epsilon m+2h.
+\]
+There are at most $6\epsilon m/h+4$ bad steps with $\Delta M_i<h/2$, and at most $2\epsilon m/L+2$ anchors off the chain since $sh\ge m-2h$.
+
+
+Exclude columns within $5h$ of either endpoint, of any off-chain anchor, or of either $x_i$ or $M_i$ for a bad step. This costs at most $200\epsilon m+132h$ columns. At least $m/10$ windows $[6j,6j+3]$ survive for large $m$. Every anchor covering a site in such a window lies within horizontal distance $2h$ of the window and is a good record, $x_i=M_i$. No intervening step is bad since its record would also lie in this enlarged interval. Their indices therefore span at most $2(4h+3)/h\le10$ steps. Including the covering radii, the vertical span in the window is at most $20h$.
+
+Select $j=\lfloor\delta m\rfloor$ surviving windows. Fill both outer columns of each selected window from the lowest to the highest occupied height in that window. Replace both inner columns by singletons at the lowest height. This preserves all exterior attachments and gives a connected set with a cut at every chosen centre. Changing at most $D=4(20h+1)$ sites per window costs a factor at most $p^{-D}q^{-9D}$ per window. The image has at most $5j$ cuts since the input had none. Choose the original centres among these cuts and read the height intervals from the outer columns. There are at most $2^{(5+D)j}$ preimages including the selections. Hence the remaining weight $T_n$ satisfies
+\[
+ \binom{\lfloor m/10\rfloor}{j}T_n
+ \le (2^{5+D}p^{-D}q^{-9D})^j B_n .
+\]
+Choose $\delta$ so small that $1/(11\delta)$ exceeds twice the bracketed constant. The binomial coefficient is at least $(1/(11\delta))^j$ for large $m$, proving the gap.
+
+
+Near the fixed real $p$, complex perturbations $w$ of the density increase absolute weights by at most $\exp(C_p|w||A|)$. For $|A|\le Kn$ the gap absorbs this factor and a small enlargement of $r$. For $|A|>Kn$ the strip cluster is dominated in size by the full-plane cluster. Its exponential tail absorbs both factors by first taking $K$ large and then $|w|$ small. Thus $F$ is jointly analytic near $(p,r)$ by normal convergence. Positivity and the geometric sum force $F(p,r)=1$; a smaller value would give convergence beyond $r$, a larger one divergence before $r$. Since $F_z(p,r)>0$, the implicit function theorem gives a real analytic root nearby. For each nearby real density this is again the radius of $B$ by the geometric sum and strict increase along the positive axis. Taking logarithms proves the lemma.
+\end{proof}
+
+\begin{corollary}
+On the sets counted by $F$, give $A$ mass $p^{|A|}q^{b(A)}r^n$ and denote this probability law by $\nu$. Let $V$ count sites whose deletion destroys the connection between the two tips, including both tips and counting a coincident pair once. Then
+\[
+ -p\zeta'(p)=\frac{\mathbb E_\nu V}{\mathbb E_\nu n}>0.
+\]
+\end{corollary}
+\begin{proof}
+Allow arbitrary extreme columns and mark one occupied site in each, still fixing the left mark at the origin. Write $U$ for the resulting series. Among uncut sets write $E,C,D$ for those with no restriction, a singleton right column, or a singleton left column, respectively. All three have the same exponential gap estimate as $F$ (possibly with smaller exponent gain). Indeed the anchor count now costs at most $Km$ choices of right mark for sets of size at most $Km$, and the discarded tail remains exponential after weighting by size. Surgery leaves both marked columns unchanged and compares with $U_n\le\sum_y e^{-\zeta\max(m,|y|)}$. Thus these series and their versions weighted by $V$ are analytic near $(p,r)$.
+
+Each cut has a unique crossing edge, so deletion separates the marks precisely when it separates the local marks in its own piece. With subscripts $V$ denoting weighting, decomposition gives
+\[
+ U=E+\frac{CD}{1-F},\qquad
+ U_V=E_V+\frac{C_VD+CD_V}{1-F}+\frac{CD F_V}{(1-F)^2}.
+\]
+For each width, $U_n$ sums strip connection probabilities over right marks. Differentiating the finite height approximation by conditioning on one site at a time gives $p\partial_p U_n=(U_V)_n$ in the limit. Indeed the marked sum and pivotal sum are bounded in expectation by the first and second full cluster moments. In the animal expansion the differentiated terms cost at most a constant times size, uniformly on compact subcritical intervals. Exponential tails therefore allow truncation by size uniformly in height, and each fixed size stabilizes.
+
+For $0<z<r$ compare $p\partial_p U$ at fixed $z$ with $U_V$. Multiply by $(1-F)^2$ and let $z$ increase to $r$. Since $C D>0$, this gives $p\partial_p F(p,r)=F_V(p,r)$ at the root. Differentiating $F(p,r(p))=1$ now gives the formula, since $rF_z=\mathbb E_\nu n$ and even a single site contributes to the numerator.
+\end{proof}
+\section{What a short sequence of pressures determines}
+Write $b(p)=\log((1-p)/p)$. The next result concerns exact data. It does not give a stable numerical continuation procedure.
+
+\begin{theorem}
+Consider pairs $(c,f)$ with $0<c<1$ and $f$ positive and real analytic on $(0,c)$, with $f(c-)=0$ and $f(p)=-\log p+O(1)$ at zero. Put
+\[
+ Q(t)=\sup_{0<p<c}\{b(p)-tf(p)\},\qquad t>1.
+\]
+Suppose $Q(t)>b(c)$ for all $t>1$. On compact subintervals of $(1,\infty)$ the function $Q$ is piecewise real analytic with finitely many pieces and has convergent one-sided fractional power expansions. If two such pairs give equal pressures at distinct $t_j\to t_0\in(1,\infty)$, their thresholds and functions coincide.
+\end{theorem}
+
+\begin{proof}
+On $[a,B]\subset(1,\infty)$ the objective tends uniformly to $-\infty$ at zero and to $b(c)$ at the other end. Since $Q(t)\ge Q(B)>b(c)$, all maximizers lie in the interior of one compact interval $J\subset(0,c)$. They satisfy
+\[
+ G(p):=-p(1-p)f'(p)=1/t.
+\]
+The analytic function $G$ cannot be constant since every $t$ in a nondegenerate interval has a maximizer. Its derivative has only finitely many zeros in $J$. Partition the range of $1/t$ at the critical values and the images of the endpoints of $J$. Over each open piece there are finitely many analytic inverse branches in fixed order. On each branch $p_i(t)$ the objective value $q_i(t)$ has derivative $-f(p_i(t))$.
+
+For two distinct branches a zero of $q_i-q_j$ is simple. Indeed, equal derivatives there would imply equal $f$ values, hence equal $b$ values and equal arguments. Moreover, if $p_i<p_j$, equality gives $t(f(p_i)-f(p_j))=b(p_i)-b(p_j)>0$, so every zero has negative derivative. There is at most one such zero. Subdivision at these crossings proves the finite-piece assertion.
+
+At a branch endpoint with limiting argument $p_*$ and parameter $t_*$, write $G(p)-1/t_*=(p-p_*)^k u(p)$ with $u$ analytic and nonzero locally. The coordinate $(p-p_*)|u(p)|^{1/k}$ has an analytic inverse locally. This gives a convergent series on the chosen side in $|t-t_*|^{1/k}$, also for the objective. Continuity follows directly from maximization over $J$.
+
+Choose a subsequence on one side of $t_0$ and take a common multiple of the two expansion denominators. The analytic identity theorem in the resulting root variable gives equality on an open interval. There the maximizing branch obeys
+\[
+ f(p(t))=-Q'(t),\qquad
+ p(t)=\big(1+\exp(Q(t)-tQ'(t))\big)^{-1}.
+\]
+It varies since $G(p(t))=1/t$. Thus the two functions agree on an interval and by analyticity on their common domain. At the smaller of two distinct thresholds one would vanish by continuity while the other remained positive.
+\end{proof}
+
+\paragraph{Application to the square lattice.}
+For the nearest-neighbour model the pressure estimate identifies $P(t)$ with the limiting normalized logarithm of $a_{N,\lfloor tN\rfloor}$. The strict exponential loss at every finite linear radius, applied to the constrained minimization, gives $P(t)>b(c)$. The two-point estimates give the required endpoint limits and the preceding lemma supplies analyticity. Consequently these limiting logarithms at any sequence of distinct ratios accumulating inside $(1,\infty)$ determine the whole subcritical axial rate and the threshold. The argument does not assert that a finite list of coefficients suffices.
+
+\begin{theorem}
+Set $R_N=N+\lfloor N/\log N\rfloor$ for $N\ge3$.
+If a pair $(\tilde c,f)$ satisfying the preceding theorem has pressure
+$Q$ such that
+\[
+ \log a_{N,R_N}=NQ(R_N/N)+O(\log N),
+\]
+then $\tilde c=c$ and $f=\zeta$ on $(0,c)$. Thus the same uniqueness
+holds for observations perturbed by additive $O(\log N)$ errors.
+\end{theorem}
+
+\begin{proof}
+We first show that the maximizers remain in a compact interior interval even as $t\downarrow1$. Write $\lambda=e^{-\zeta}$. A simple open path of horizontal displacement $n$ has weight $p^{1+\mathrm{length}}$. Weighting steps by $s$ eastwards and $s^{-1}$ westwards and summing over all walks gives
+\[
+ \mathbb P_p(0\leftrightarrow(n,0))\le p s^{-n}/(1-p(s+s^{-1}+2))
+\]
+whenever the denominator is positive. Taking $s=p^{-1}-3$ for small $p$ gives $\lambda\le p/(1-3p)$.
+
+For a lower bound start at an open site and use only the next three fresh columns. Try the straight path of three east steps and the four paths inserting one north or south step after the first or second east step. The five required sets have sizes three and four, and any two have union of size at least five. Thus the success probability is at least $v=p^3+4p^4-10p^5$. Select a successful endpoint by a fixed rule and repeat in fresh columns. After $k$ blocks there are at most $2k+1$ possible heights. The point-pair bound gives $pv^k\le(2k+1)\lambda^{3k}$. Hence $\lambda\ge p(1+4p/3+O(p^2))$. In particular $b(p)-\zeta(p)$ tends to zero at zero and is strictly positive for small positive $p$.
+
+Now $P(1)>0$ and $P(1)\ge P(2)>b(c)$. A fixed interior witness beating both endpoint limits still does so for $t$ slightly above one. Since the objective decreases in $t$, compact containment follows. The preceding branch argument therefore gives a convergent right fractional power expansion at one.
+
+Put $h_N=R_N/N-1\sim1/\log N$. The finite pressure estimate gives
+\[
+ N^{-1}\log a_{N,R_N}=P(1+h_N)+O(\log N/N).
+\]
+The error, including the allowed perturbation, is $o(h_N^m)$ for every fixed $m>0$. For clarity, consider any competing pair from the preceding theorem whose pressure $Q$ fits the same normalized observations to $O(\log N/N)$. Write $L=P(1)$. The compact containment for $P$ gives $Q(1+h_N)=L+O(h_N)$, and monotonicity yields $Q(1+)=L$. Thus $b(p)-f(p)\le L$ everywhere on the competing domain. At maximizers $p_N$ for these data points,
+\[
+ h_N f(p_N)\le L-Q(1+h_N)\le K h_N .
+\]
+They stay away from zero since $f$ diverges there, and away from the competing threshold since $L\ge Q(2)>b(c)$, with $c$ here denoting that threshold. A limit point $p_0$ therefore satisfies $b(p_0)-f(p_0)=L$. For every small $h>0$ this witness gives $Q(1+h)\ge L-hf(p_0)$, forcing every maximizer to satisfy $f(p)\le f(p_0)$. The same two endpoint exclusions now hold uniformly. Thus $Q$ also has a convergent right fractional power expansion at one. Two different such series differ to a first finite order, impossible at the stated accuracy. The preceding inversion applies on an open interval to the right of one.
+\end{proof}
+
+\paragraph{Verification and disclosure.} The accompanying Lean files verify the finite energy identity, rational attainment of both constrained minima and their product lower bound. The radius equivalences for $W$ and $a$ in \texttt{AntAbe.actual\_W} and \texttt{AntUpper.feasible\_limit\_iff} assume three probabilistic inputs proved in the literature: supercritical path packing, a subcritical cluster volume tail and critical rectangle crossing bounds. For the potential, \texttt{AntCut.repairBound} bounds the squared norm of the correction by $2^{25N}$ times the low-degree energy. The minimum in \texttt{AntCut.jointBound} is bounded by 16 times the sum of the original top-layer mass and this bound. The finite arm bounds and continuity of the axial rate are formalized in \texttt{Axis.finite\_arm} and \texttt{Axis.cont}. The upper bound on the local energy is checked in \texttt{Axis.H\_upper}. The passage from the volume tail to the weighted centroid bounds is checked in \texttt{AntVolume.pc\_centroid}. The formal real infimum is used only on feasible indices when interpreting the constrained minimum. Since the target is finite and positive, the convention $+\infty$ off the feasible set requires eventual feasibility. The five-path union and the zero-density limit are checked in \texttt{Three.exact\_five} and \texttt{Walk.real\_limit}. The script \texttt{strip.py} checks the strip projection on all 256 radius-one basis products for four edge directions and nine period shifts. The formal strip argument uses martingale differences. The bound \texttt{SqPath.polynomial} gives $e^{-R\zeta}\le8192(R+2)^5 H_R$, and \texttt{SqPath.H\_log} gives logarithmic precision with constant 18. For $1\le N\le R$, the inequality $8192\le(R+2)^9$ then gives
+\[
+\log a_{N,R}\ge NP(R/N)-14\log(R+2)
+\]
+as checked by \texttt{Press.log14}. For superlinear radii, \texttt{AntClosed.volumeLimit} verifies the flow limit with one additional probabilistic input, an exponential volume tail for closed clusters on the matching lattice. This includes the face construction and projection. The change of density for the product basis and the squared mass estimate for a single increment are verified by \texttt{OpenStep.transport} and \texttt{OpenStep.increment}. The theorem \texttt{OpenStep.scheduled} constructs the density schedule and the coefficient decomposition. For $1\le N\le R$, \texttt{LastStep.terminal\_low} proves low-degree feasibility for the explicit centroid construction and terminal correction. The bound in \texttt{LastStep.bound} with logarithmic coefficient twelve still requires $c<1$ and the stated top-layer mass bound for that correction, with $B\ge256e$. The upper estimate in \texttt{Press.closed12} assumes a feasible decomposition with mass and step bounds. The full spatial pressure bounds, the matching-lattice argument and the analytic inversion are proved here on paper.
+
+\paragraph{Research process.} The author set the research direction, selected the results for presentation and established the review criteria. OpenAI Codex agents developed mathematical arguments, explored alternative approaches and counterexamples, conducted literature searches, performed computational checks, drafted the manuscript and wrote Lean formalizations of selected results. Separate Codex agents reviewed mathematical arguments and compared selected statements with the formal development. The scope and limitations of the formal verification are described above. Neither the agent reviews nor the Lean kernel checks constitute external peer review.
+
+\appendix
+\section{Exact endpoint on the matching lattice.}
+With $\xi=\zeta^*(p)$ as in Section 10, we prove $P^*(1)=\log 3$. We show $\xi>\log z$ for $0<p\le1/4$, where $z=(1-p)/(3p)$. For $p>1/4$ this is immediate since $\xi\ge0$.
+
+Give the sites independent uniform labels in $[0,1]$, independent of
+the occupation variables. Between two connected sites choose a shortest
+open path of least label sum. It is induced, since an edge between
+nonconsecutive vertices would shorten it. In particular consecutive
+steps $v,w$ satisfy $\|v+w\|_\infty=2$.
+
+Test only interior positions at which $v_1=w_1=\pm1$. The two neighbours
+of such a centre on the path are two columns apart. Their common
+neighbours lie in the column of the centre, and their number is
+$3-|v_2+w_2|$. Call those other than the centre alternatives. None
+belongs to the path by inducedness. The centre must have the smallest
+label among the open common neighbours, since a single substitution
+would otherwise improve the chosen path.
+
+An alternative can belong to two tests, but no more. Indeed each
+corresponding centre is in its column at vertical distance one or two.
+Two centres on the same side would be adjacent, hence consecutive on
+the induced path, whereas both steps incident to a tested centre
+change column. Any shared alternative must be closed. If open, it
+would join the predecessor of the earlier centre to the successor
+of the later one in two steps, shortening the path.
+
+Fix an induced path and condition only on its sites being open.
+With $j$ private alternatives, the label test has probability
+\[
+ A_j=\int_0^1(1-pu)^j\,du,\qquad
+ A_0=1,\quad A_1=a=1-p/2,\quad A_2=b=1-p+p^2/3 .
+\]
+If $s$ alternatives are shared, the probability that all of them
+are closed and all remaining tests pass is
+$(1-p)^s\prod_i A_{j_i}$, by independence of the private tests.
+Here $j_i$ counts private alternatives at tested position $i$.
+Let $d_i$ count all alternatives there. Since $b-a^2=p^2/12$,
+each ratio $A_{j+1}/A_j$ for $j=0,1$ is at least $a$.
+Using $\sum_i(d_i-j_i)=2s$ and $a^2\ge1-p$ gives
+\[
+ (1-p)^s\prod_i A_{j_i}\le\prod_i A_{d_i}.
+\]
+Thus the product over all tested positions is an upper bound
+even when alternatives overlap.
+
+Index a matrix by the eight steps. Put $T_{vw}=0$ unless
+$\|v+w\|_\infty=2$. Otherwise use $pz^{w_1}$ multiplied by
+$A_{2-|v_2+w_2|}$ if $v_1=w_1=\pm1$, and by one in all other cases.
+Use a positive vector with entries $H=1-5p/3$ on horizontal steps,
+$V=1-5p/4$ on vertical steps and one on diagonals.
+Since $z\ge1$, the largest image entries in these three classes are
+\[
+ pz(2a+bH),\qquad p(z+V+z^{-1}),\qquad
+ p\big((1+b+aH)z+V+z^{-1}\big).
+\]
+Indeed an incoming northeast step permits the three eastward steps,
+north and northwest. Reflection to the west exchanges the coefficients
+of $z$ and $z^{-1}$, and reflection across the horizontal axis preserves
+the sum. With $t=1/p-4\ge0$, the differences from the respective
+vector entries are
+\begin{align*}
+ H-pz(2a+bH)&=\frac{15t^3+129t^2+335t+231}{27(t+4)^4},\\
+ V-p(z+V+z^{-1})&=\frac{8t^3+65t^2+138t+9}{12(t+3)(t+4)^2},\\
+ 1-p\big((1+b+aH)z+V+z^{-1}\big)
+ &=\frac{38t^3+303t^2+621t+54}{36(t+3)(t+4)^3}.
+\end{align*}
+All three are positive. By continuity the matrix still contracts
+in the corresponding weighted supremum norm at some $z'>z$.
+Write $T'$ for this matrix and $\ell_v=p(z')^{v_1}$. Summing the
+path bound and then enlarging to all allowed step sequences gives
+\[
+ \sum_{m\ge1}(z')^m\tau_m^*(p)
+ \le p\sum_{j\ge0}\ell^{\top}(T')^j{\bf1}<\infty .
+\]
+The factor outside the sum pays for the starting site. Hence
+$\xi\ge\log z'>\log z$, which together with the small-density
+bound proves $P^*(1)=\log 3$.
+
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{GZ} C. Gu and W. Zhao, The diffusivity of supercritical Bernoulli percolation is infinitely differentiable, arXiv:2506.07158 (2025).
+\bibitem{BN} J. van den Berg and P. Nolin, On the four-arm exponent for 2D percolation at criticality, \emph{In and Out of Equilibrium 3}, Progress in Probability 77 (2021), 125--145. DOI 10.1007/978-3-030-60754-8\_6.
+\bibitem{Zeng} X. Zeng, A Russo Seymour Welsh Theorem for critical site percolation on $\mathbb Z^2$, arXiv:1309.2273 (2013).
+\bibitem{DM} V. Dewan and S. Muirhead, Upper bounds on the one-arm exponent for dependent percolation models, \emph{Probab. Theory Related Fields} 185 (2023), 41--88. DOI 10.1007/s00440-022-01176-3. Numbering follows arXiv:2102.12123.
+\bibitem{DG} L. D'Alimonte and L. Gassmann, Analyticity of the correlation length in subcritical FK-percolation and Potts models, arXiv:2610.23843v1 (2026).
+\bibitem{Sun} H. Sun, A New Exact Rational Series for the Square-Lattice Site Percolation Threshold: An Independent Random-Walk Approach, Zenodo, version 2 (2026). DOI 10.5281/zenodo.25653159.
+\bibitem{AV} T. Antunovi\'c and I. Veseli\'c, Sharpness of the phase transition and exponential decay of the subcritical cluster size for percolation on quasi-transitive graphs, \emph{J. Stat. Phys.} 130 (2008), 983--1009. DOI 10.1007/s10955-007-9459-x. Numbering follows arXiv:0707.1089.
+\bibitem{CCC} M. Campanino, J. T. Chayes and L. Chayes, Gaussian fluctuations of connectivities in the subcritical regime of percolation, \emph{Probab. Theory Related Fields} 88 (1991), 269--341. DOI 10.1007/BF01418864.
+\bibitem{AB} M. Aizenman and D. J. Barsky, Sharpness of the phase transition in percolation models, \emph{Commun. Math. Phys.} 108 (1987), 489--526. DOI 10.1007/BF01212322.
+\bibitem{Abe2015} Y. Abe, Effective resistances for supercritical percolation clusters in boxes, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 51 (2015), 935--946. DOI 10.1214/14-AIHP604.
+\bibitem{Xu} S. Xu, Two-sided bounds for site percolation on the square lattice, Hexagon 2611.01212v4 (2026).
+\bibitem{SY} D. Seung, Formally verified bounds $0.56275\le p_c\le0.6275$ for site percolation on the square lattice, Hexagon 2612.00400v2 (2026).
+\bibitem{ZY} Y. Zhang and Y. Yang, An absolutely convergent animal expansion for the square-lattice site threshold, Hexagon 2612.02114v1 (2026).
+\bibitem{BK} J. van den Berg and H. Kesten, Inequalities with applications to percolation and reliability, J. Appl. Probab. 22 (1985), 556--569.
+
+\end{thebibliography}
+\end{document}
+
+
+
+
+
